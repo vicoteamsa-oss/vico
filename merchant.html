@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vico — للتاجر</title>
+<meta name="theme-color" content="#141414">
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding-bottom:40px}
+.app{min-height:100vh}
+.mtabs{position:sticky;top:0;z-index:12;background:var(--base);padding-block:8px;margin-top:10px!important}
+.ledger .prow{font-size:13px}.ledger .pp{font-size:13px}
+.pos{color:var(--brand)}.neg{color:#A32020}
+.ostat{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.orow{align-items:flex-start}
+.orow .acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.copyb{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:4px 10px;font:700 12px var(--kufi);margin-right:6px;cursor:pointer}
+.iban{direction:ltr;unicode-bidi:embed;font-family:monospace;font-size:14px;font-weight:700;letter-spacing:.5px}
+.back{display:inline-block;margin:14px 0 0;color:var(--brand);font:700 13px var(--kufi);text-decoration:none}
+.hidden{display:none!important}
+.verify{display:inline-flex;align-items:center;gap:4px;background:#E6F3FE;color:#1D6FB8;border-radius:12px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.scanbig{width:100%;display:flex;align-items:center;gap:14px;border:0;border-radius:24px;padding:14px 16px;margin-top:12px;background:#7C67B0;color:#fff;text-align:right;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,20,.12)}.scanbig b{display:block;font:800 17px var(--kufi)}.scanbig small{font:600 12.5px var(--kufi);opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.kpi{background:#fff;border:1px solid #eee;border-radius:16px;padding:10px;text-align:center}.kpi b{display:block;font:900 20px var(--kufi);color:var(--brand)}.kpi span{font:700 11.5px var(--kufi);color:#6b706e}
+.steps3{padding-right:20px;line-height:1.9;font-size:14px}
+.tplc{border:1.5px solid #e6e6e6;border-radius:16px;padding:12px;margin-top:10px;transition:.15s}.tplc.on{border-color:var(--brand);background:#F1EEF8}.tplh{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.tplh input{width:22px;height:22px;accent-color:var(--brand);flex:none;margin-top:2px}.tplh b{display:block;font:800 15px var(--kufi)}.tplh small{display:block;color:#6b706e;font:600 12.5px var(--kufi);line-height:1.6}
+.tplb{display:none;margin-top:10px}.tplc.on .tplb{display:block}.nrow{display:flex;align-items:center;gap:8px;margin-top:8px}.nrow>span{flex:1;font:700 13.5px var(--kufi)}.nrow .inp{width:120px;flex:none;margin:0}.nrow em{font-style:normal;color:#6b706e;font:700 12.5px var(--kufi);width:44px}
+.lmap{height:240px;border-radius:16px;overflow:hidden;position:relative;margin-top:8px;background:#e9efe9}.abtns2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.camv{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:1/1;max-height:320px;margin:0 auto 8px}.camv video{width:100%;height:100%;object-fit:cover}.camf{position:absolute;inset:18%;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.orl{text-align:center;color:#8b918e;font:700 12.5px var(--kufi);margin:16px 0 6px}.codein{font:800 22px monospace!important;letter-spacing:3px;text-align:center}.amt{font:900 26px var(--kufi)!important;text-align:center}.ctr{text-align:center}
+.cust{text-align:center;padding:6px 0 10px}.cust b{display:block;font:900 20px var(--kufi);margin-top:6px}.cust small{color:#6b706e;font:600 12.5px var(--kufi)}
+.tp{position:relative;overflow:hidden;display:inline-block;border-radius:12px;padding:3px 12px;font:800 12.5px var(--kufi)}.tr0{background:#E9D8C3;color:#4a3420}.tr1{background:linear-gradient(90deg,#9AA3AC,#D7DCE1);color:#1f2429}.tr2{background:linear-gradient(90deg,#C99A3E,#F6DE9C);color:#2b1d02}.tr3{background:linear-gradient(90deg,#3A3F44,#6B7178);color:#fff}.tr4{background:linear-gradient(90deg,#0B1E3A,#0E5A63);color:#9BE7FF}
+.perk{display:flex;gap:10px;align-items:center;border-radius:16px;padding:10px 12px;margin-top:8px;font:700 13.5px var(--kufi)}.perk.big{flex-direction:column;align-items:flex-start;background:#F1EEF8;color:var(--brand)}.perk.big b{font:900 17px var(--kufi)}.perk.big small{color:#4b6b5c}.perk.rw{background:#FFF1E7;color:#B04A1E;cursor:pointer}.perk.rw input{width:22px;height:22px;accent-color:#7C67B0;flex:none}
+.stamps{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.stamps i{width:26px;height:26px;border-radius:50%;border:2px dashed #ccc;font:800 12px/22px var(--kufi);font-style:normal;text-align:center;box-sizing:border-box}.stamps i.f{background:var(--brand);border:0;color:#fff;line-height:26px}
+.doneb{text-align:center;padding:10px 0 14px}.dic{width:72px;height:72px;border-radius:50%;background:var(--brand);color:#fff;font:900 38px/72px var(--kufi);margin:0 auto}.doneb h3{font:900 22px var(--kufi);margin:10px 0 4px}
+.kpis.k4{grid-template-columns:repeat(2,1fr)}.prot{margin-top:12px;border-radius:16px;padding:12px;background:#F4F7FB;border:1px solid #DCE5F0}.prot>b{display:block;font:800 15px var(--kufi)}.prot>small{display:block;color:#5d6a77;font:600 12.5px/1.6 var(--kufi)}
+.calc{margin-top:10px;background:#fff;border:1px solid #eee;border-radius:16px;padding:4px 12px}.calc:empty{display:none}.calc>small{display:block;padding:8px 0;color:#6b706e;font:600 12.5px var(--kufi)}.crow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font:700 13.5px var(--kufi)}.crow+.crow{border-top:1px solid #f0f0f0}.crow.big b{font:900 20px var(--kufi);color:var(--brand)}
+.plan{border:1.5px solid #e6e6e6;border-radius:16px;padding:14px;margin-top:12px;background:#fff}.plan.pro{border-color:#D7CCEE}.plan.gold{border-color:#E5BC64;background:linear-gradient(160deg,#FFF8E8,#fff)}.plan.cur{box-shadow:0 0 0 3px rgba(0,128,74,.18)}
+.plh{display:flex;justify-content:space-between;align-items:baseline}.plh b{font:900 18px var(--kufi)}.plp{font:900 18px var(--kufi);color:var(--brand)}.plp small{font:600 12px var(--kufi);color:#6b706e}.plan ul{padding-right:20px;margin:8px 0 12px;font:600 13.5px/1.9 var(--kufi)}.plcur{display:inline-block;background:#F1EEF8;color:var(--brand);border-radius:12px;padding:3px 10px;font:800 12.5px var(--kufi)}
+.catic{display:grid!important;place-items:center}
+.mcardh{display:flex;align-items:center;gap:12px;background:#fff;border-radius:24px;padding:14px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.mlogo{width:60px;height:60px;border-radius:16px;flex:none;display:grid;place-items:center;overflow:hidden;background:#F6F1EA}.mlogo.hasimg img{width:100%;height:100%;object-fit:cover}
+.mtx{flex:1;min-width:0}.mnm{display:flex;align-items:center;gap:6px}.mnm>span:first-child{font:900 19px var(--kufi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vchk{display:inline-grid;flex:none}
+.msub{color:#6b7570;font:600 12.5px var(--kufi);margin-top:1px}.mplan{margin-top:5px;border:0;border-radius:12px;padding:3px 10px;font:800 11.5px var(--kufi);background:#F2F2F2;color:#555;cursor:pointer}.mplan.pro{background:#F1EEF8;color:#141414}.mplan.gold{background:#1d1f1e;color:#F0D08A}
+.mgear{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.08);display:grid;place-items:center;cursor:pointer;flex:none}
+.quota{margin-top:12px;background:#fff;border:1px solid #e6eee9;border-radius:16px;padding:12px 14px}.quota b{display:block;font:800 14.5px var(--kufi)}.quota small{display:block;color:#6b706e;font:600 12px var(--kufi);margin-top:2px}.quota .bar{height:7px;border-radius:5px;background:#EEF1EF;margin-top:8px;overflow:hidden}.quota .bar i{display:block;height:100%;background:var(--brand)}
+.lockc{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:#FFF8E8;border:1px solid #F3E3B8;border-radius:16px;padding:14px}.lki{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.lockc b{display:block;font:800 15px var(--kufi)}.lockc p{margin:4px 0 10px;font:600 13px/1.7 var(--kufi);color:#5b5446}
+.durs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.durs button{border:1.5px solid #e3e3e3;background:#fff;border-radius:16px;padding:8px 4px;cursor:pointer;font:800 13px var(--kufi);display:flex;flex-direction:column;align-items:center;gap:2px}.durs button small{font:700 10.5px var(--kufi);color:var(--brand)}.durs button.on{border-color:var(--brand);background:#F1EEF8}
+.plan.basic{border-color:#D7CCEE}.plan.pro{border-color:#E5BC64;background:linear-gradient(160deg,#FFF8E8,#fff)}.mplan.basic{background:#F1EEF8;color:#141414}.mplan.pro{background:#1d1f1e;color:#F0D08A}
+.tplx{border:1.5px dashed #D7CCEE;background:#F1EEF8}.tplxh{display:flex;gap:10px;align-items:flex-start}.tplxi{width:38px;height:38px;border-radius:12px;background:#F1EEF8;display:grid;place-items:center;flex:none}.tplxh b{display:block;font-family:var(--kufi);font-size:15px}.tplxh small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px;line-height:1.6}.tplxl{margin:10px 0 12px;padding-right:20px;font-size:13px;line-height:1.9}
+.paybox{border:1.5px solid #D7CCEE;background:#F1EEF8;border-radius:16px;padding:12px;margin-bottom:6px}.paybox b{display:block;font-family:var(--kufi)}.paybox small{display:block;color:var(--mute);font-size:12px;margin:2px 0 10px}.orl{text-align:center;color:var(--mute);font-size:12.5px;margin:14px 0 6px}.mysr-form{margin:12px 0}
+.demopay{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.demopay .apay{width:100%;background:#000;color:#fff;border:0;border-radius:12px;height:46px;font-weight:700;font-size:16px;margin-bottom:10px;cursor:pointer}.demopay .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.demopay small{display:block;color:var(--mute);font-size:11.5px;text-align:center;margin-top:8px}
+.mchips{display:flex;gap:6px;flex-wrap:wrap}.mchips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:700 12.5px var(--kufi);cursor:pointer}.mchips button.on{background:#1f2421;color:#fff;border-color:#1f2421}
+.grow{display:flex;gap:8px;align-items:center;margin-top:8px}.grow .tp{flex:none;min-width:62px}.grow .inp{flex:1;min-width:0}.grow .gpct{flex:none;width:64px;text-align:center}.tnote{display:block;color:var(--mute);font-size:11.5px;margin-top:8px;line-height:1.6}
+.przh{font:800 13px var(--kufi);margin:12px 0 4px}
+.wmk,.mbrand,.logo,.xwlg{font-family:'Almarai',var(--kufi)!important;font-weight:800!important;letter-spacing:0}
+.billm{background:#F6F4EF;border-radius:16px;padding:12px;margin:4px 0 12px}.billm>b{display:block;font:800 14px var(--kufi);margin-bottom:8px}
+.orow .pn{flex:1;min-width:0}.opr{display:flex;align-items:baseline;gap:8px;margin:3px 0 4px}.opr b{font:900 15px var(--kufi);color:var(--ink)}.opr s{font:600 12px var(--kufi);color:#9aa09d}
+.oacts{display:flex;gap:8px;margin-top:10px}.oab{border:0;border-radius:12px;padding:7px 14px;font:800 12.5px var(--kufi);background:#F1EEE8;color:var(--ink);cursor:pointer}.oab.red{background:#FDECEA;color:#A32020}
+
+.opsep{margin:26px 0 10px}.accch{margin-bottom:14px}
+.grw{background:#fff;color:#141414;border:1px solid #ECE9E3;border-radius:24px;padding:18px;margin-bottom:12px}.grwh{display:flex;justify-content:space-between;align-items:center}.grwh small{display:block;font-size:12px;color:#77736B}.grwh b{font:800 26px var(--kufi);color:#141414}.grwh .btn{background:#fff!important;color:#141414!important;border:1px solid #D9D5CD!important}.mwal .wallet{background:#fff;color:#141414;border:1px solid #ECE9E3}.mwal .wallet small{color:#77736B;opacity:1}.mwal .wallet .btn{background:#fff!important;color:#141414!important;border:1px solid #D9D5CD!important}
+.grwm{font-size:12px;color:#77736B;margin:8px 0 0}
+.grow2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grwc{display:flex;flex-direction:column;gap:8px;text-align:right;border:1px solid #ECECEC;background:#fff;border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:inherit}.grwc i{width:40px;height:40px;border-radius:12px;background:#F1EEF8;display:grid;place-items:center}.grwc b{font:800 14px var(--kufi)}.grwc small{display:block;font-size:11.5px;color:#6B6B6B;margin-top:3px}
+.grwt{display:flex;gap:12px;align-items:flex-start;border:1px solid #ECECEC;border-radius:16px;padding:14px;margin-top:10px;background:#fff;cursor:pointer}.grwt input{width:22px;height:22px;margin-top:2px;accent-color:#7C67B0;flex:none}.grwt b{display:block;font:800 14px var(--kufi)}.grwt small{display:block;font-size:12px;color:#6B6B6B;margin-top:3px;line-height:1.6}
+.grwad{border:1px solid #ECECEC;border-radius:16px;padding:12px 14px;margin-bottom:8px;background:#fff}.grwad b{display:block;font:800 14px var(--kufi)}.grwad small{font-size:12px;color:#6B6B6B}
+.adch{flex-wrap:wrap!important;margin-bottom:6px}.adq{background:#F6F4FA;border-radius:16px;padding:14px;margin:10px 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.adq b{font:800 24px var(--kufi)}.adq s{color:#9A9A9A}.adq small{flex-basis:100%;font-size:12.5px;color:#6B6B6B}
+.refst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.refst div{background:#F6F4FA;border-radius:16px;padding:12px;text-align:center}.refst b{display:block;font:800 20px var(--kufi)}.refst small{font-size:11.5px;color:#6B6B6B}
+.qrbox{display:grid;place-items:center;margin:14px 0}.qrbox svg{width:220px;height:220px}
+
+.mtabs{overflow-x:auto;scrollbar-width:none}.mtabs::-webkit-scrollbar{display:none}
+.oint{background:#fff;border:1px solid #ECECEC;border-radius:24px;padding:18px}.oint>b{display:block;font:800 17px var(--kufi);margin-bottom:10px}.oint p{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:14px}.oint p i{flex:0 0 26px;height:26px;border-radius:12px;background:#F1EEF8;color:#5E4B8B;display:grid;place-items:center;font:800 12px var(--kufi);font-style:normal}.oint .btn{margin-top:12px}.oint small{display:block;text-align:center;color:#6B6B6B;margin-top:8px;font-size:12px}
+.ordtop{display:flex;gap:8px;align-items:center;justify-content:space-between}.opause{border:0;border-radius:16px;padding:10px 14px;background:#E7F5EC;color:#1E7A45;font:800 13px var(--kufi);cursor:pointer}.opause.off{background:#FCEBEB;color:#A32D2D}
+.ordcard{background:#fff;border:1px solid #ECECEC;border-radius:24px;padding:14px;margin-bottom:10px}.ordcard.new{border:2px solid #7C67B0}.ordcard.sm{padding:10px 14px;opacity:.85}
+.och{display:flex;align-items:center;gap:10px}.och b{font:800 22px var(--kufi)}.och span{flex:1;font-size:12.5px;color:#6B6B6B}
+.ost{display:inline-block;border-radius:12px;padding:3px 10px;font:800 12px var(--kufi);font-style:normal;background:#F1EEF8;color:#5E4B8B}.ost.ready{background:#E9B949;color:#141414}.ost.done{background:#E7F5EC;color:#1E7A45}.ost.rejected,.ost.cancelled{background:#FCEBEB;color:#A32D2D}
+.oit{margin:10px 0;border-top:1px dashed #E2E2E2;padding-top:8px}.oit div{padding:4px 0}.oit b{font:700 15px var(--kufi)}.oit small{display:block;color:#7C67B0;font-size:13px;margin-top:2px}
+.ometa{display:flex;flex-wrap:wrap;gap:6px}.ometa span{background:#F6F6F6;border-radius:12px;padding:4px 10px;font-size:12.5px}.ometa .car{background:#141414;color:#fff}.ometa .arr{background:#E9B949;color:#141414;font-weight:800}.ometa .paid{background:#E7F5EC;color:#1E7A45}
+.oact{display:flex;gap:8px;margin-top:12px}.oact .btn{flex:1}
+.btn+p,.btn+.ms,.btn+small,.btn+.lnk{margin-top:12px!important}
+.acard+.acard,.list+.acard,.acard+.list{margin-top:14px}
+.ofav{display:inline-block;margin-top:6px;background:#FFF4D6;color:#7A5A00;border-radius:12px;padding:3px 10px;font:800 12px var(--kufi)}
+</style>
+</head>
+<body class="h3">
+<div class="app"><main id="view"><div class="loading">جاري التحميل...</div></main>
+<footer class="copy">© 2026 Vico — جميع الحقوق محفوظة<br><button type="button" class="lnk" id="privL">سياسة الخصوصية</button> · <button type="button" class="lnk" id="termsL">الشروط والأحكام</button></footer></div>
+<div id="layer"></div>
+<script src="mockdb.js"></script>
+<script src="core.js"></script>
+<script src="legal.js"></script>
+<script src="qr.js"></script>
+<script>
+(function(){
+var ST=null,SET=null,TAB='main',AUTH='login',STEP=1,OFFERS=[],PRODS=[],LEDGER=[],TOPUPS=[],MSGS=[],EVENTS=[],POLL=null;
+var F=null;function blankF(){return{email:'',phone:'',pass:'',name:'',type:'',city:'الرياض',logo:'',doc:'',branches:[{hood:'',map:''}],agree:false}}
+var BR_CITY='الرياض';
+function loadF(){try{F=JSON.parse(localStorage.getItem('ulumSignup')||'null')}catch(e){F=null}if(!F)F=blankF();delete F.pass}
+function saveF(){try{var c=Object.assign({},F);delete c.pass;localStorage.setItem('ulumSignup',JSON.stringify(c))}catch(e){}}
+loadF();loadS(SKEY);
+window.onAuthLost=function(){logoutS();ST=null;AUTH='login';render()};
+
+function card(){return el('div','acard')}
+function inp(parent,lbl,val,o){o=o||{};var l=el('label','fld',lbl+(o.opt?' (اختياري)':''));parent.appendChild(l);var i=el(o.area?'textarea':'input','inp');if(o.type)i.type=o.type;if(o.dir)i.dir=o.dir;if(o.ph)i.placeholder=o.ph;if(o.mode)i.inputMode=o.mode;if(o.ac)i.autocomplete=o.ac;if(o.max)i.maxLength=o.max;if(o.rows)i.rows=o.rows;i.value=val==null?'':val;
+  var id='f'+Math.random().toString(36).slice(2,8);i.id=id;l.htmlFor=id;
+  if(o.type==='password'){var w=el('div','pw');w.appendChild(i);var sb=el('button','','إظهار');sb.type='button';sb.onclick=function(){i.type=i.type==='password'?'text':'password';sb.textContent=i.type==='password'?'إظهار':'إخفاء'};w.appendChild(sb);parent.appendChild(w)}else parent.appendChild(i);
+  if(o.hint)parent.appendChild(el('p','ms',o.hint));return i}
+function busy(b,on,t){if(on){b.dataset.t=b.textContent;b.disabled=true;b.textContent=t||'لحظة...'}else{b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}}
+function okPhone(p){return/^05\d{8}$/.test(String(p||'').replace(/\s/g,''))}
+function okMap(u){return/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/i.test(String(u||'').trim())}
+function vTier(r){return r<=1?'برونزي':r<=2.5?'فضي':r<=4.5?'ذهبي':'ماسي'}function vBonus(r){return r<=2?0:r<=3?3:r<=5?5:8}function vLim(r){return r<=1?50:r<=2.5?100:r<=4.5?150:300}function rwCost(z){return Math.round((+z.o>0&&+z.o<+z.p?+z.o:+z.p)*100)}
+function head(v,title,sub){var w=el('div','pad auth');v.appendChild(w);var lg=el('div','logo');lg.innerHTML='<svg width="1.1em" height="1.1em" viewBox="0 0 100 100" aria-hidden="true" style="vertical-align:-0.15em"><circle cx="50" cy="50" r="47" fill="#7C67B0"/><circle cx="50.0" cy="13.0" r="3" fill="#D7CCEE"/><circle cx="68.5" cy="18.0" r="4.2" fill="#E9B949"/><circle cx="82.0" cy="31.5" r="3" fill="#D7CCEE"/><circle cx="87.0" cy="50.0" r="3" fill="#D7CCEE"/><circle cx="82.0" cy="68.5" r="3" fill="#D7CCEE"/><circle cx="68.5" cy="82.0" r="3" fill="#D7CCEE"/><circle cx="50.0" cy="87.0" r="3" fill="#D7CCEE"/><circle cx="31.5" cy="82.0" r="3" fill="#D7CCEE"/><circle cx="18.0" cy="68.5" r="3" fill="#D7CCEE"/><circle cx="13.0" cy="50.0" r="3" fill="#D7CCEE"/><circle cx="18.0" cy="31.5" r="3" fill="#D7CCEE"/><circle cx="31.5" cy="18.0" r="3" fill="#D7CCEE"/><path d="M35 38 L50 63 L65 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg> vico';lg.setAttribute('role','img');lg.setAttribute('aria-label','Vico');lg.style.cssText='text-align:center;margin:18px 0 4px';w.appendChild(lg);if(title)w.appendChild(el('div','mt',title));if(sub)w.appendChild(el('p','ms',sub));return w}
+
+/* ================= الدخول والتسجيل ================= */
+function authView(v){
+  if(AUTH==='login'){var w=head(v,'دخول التاجر','ادخل بإيميلك وكلمة المرور');
+    var c=card();var em=inp(c,'الإيميل',F.email,{dir:'ltr',type:'email',ac:'email',ph:'name@mail.com'});var pw=inp(c,'كلمة المرور','',{type:'password',ac:'current-password'});
+    var msg=el('div');c.appendChild(msg);
+    var b=el('button','btn fl','دخول');b.type='button';b.style.marginTop='14px';
+    b.onclick=async function(){msg.replaceChildren();var e=em.value.trim().toLowerCase();if(!e||!pw.value)return msg.appendChild(el('div','err','اكتب الإيميل وكلمة المرور'));
+      if(e===ADMIN_EMAIL){return msg.appendChild(el('div','err','الإيميل أو كلمة المرور غلط'))}
+      busy(b,true);try{await login(e,pw.value);F.email=e;saveF();await start()}catch(x){busy(b,false);msg.appendChild(el('div','err',errMsg(x)))}};
+    pw.onkeydown=function(e){if(e.key==='Enter')b.click()};c.appendChild(b);
+    var fg=el('button','lnk','نسيت كلمة المرور؟');fg.type='button';fg.onclick=async function(){var e=em.value.trim().toLowerCase();if(!e)return toast('اكتب إيميلك أول');try{await recover(e);toast('أرسلنا رابط تغيير كلمة المرور لإيميلك')}catch(x){toast(errMsg(x))}};c.appendChild(fg);w.appendChild(c);
+    w.appendChild(el('div','or','ما عندك حساب؟'));
+    var sg=el('button','btn fl','سجّل متجرك مجانًا');sg.type='button';sg.style.background='var(--brand)';sg.onclick=function(){AUTH='signup';STEP=S&&S.t?2:1;render()};w.appendChild(sg);return}
+  if(AUTH==='confirm'){var w2=head(v,'أكّد إيميلك');var c2=card();c2.appendChild(el('p','','أرسلنا رسالة تأكيد على '+F.email+'. افتحها واضغط الرابط، بعدها ارجع هنا وسجّل دخول عشان تكمل بيانات متجرك.'));
+    c2.appendChild(el('p','ms','ما وصلتك؟ شيّك على البريد غير المرغوب (Spam).'));var lb=el('button','btn fl','سجّل دخول');lb.type='button';lb.onclick=function(){AUTH='login';render()};c2.appendChild(lb);w2.appendChild(c2);return}
+  /* ---- signup steps ---- */
+  var w3=head(v,'سجّل متجرك');var names=['الحساب','المتجر','الفروع','الشروط'];
+  var hd=el('div','steps');names.forEach(function(n,i){var d=el('div','stp'+(i+1<STEP?' sdone':i+1===STEP?' on':''));d.appendChild(el('b','',i+1<STEP?'✓':String(i+1)));d.appendChild(el('span','',n));hd.appendChild(d)});w3.appendChild(hd);
+  var c3=card();w3.appendChild(c3);var msg3=el('div');
+  var nav=el('div','abtns');nav.style.gridTemplateColumns='1fr 2fr';
+  var back=el('button','btn ln',STEP===1||(STEP===2&&S)?'رجوع':'السابق');back.type='button';back.onclick=function(){if(STEP===1||(STEP===2&&S)){if(S&&STEP===2){logoutS()}AUTH='login'}else STEP--;render()};
+  var next=el('button','btn',STEP===4?'أرسل الطلب':'التالي');next.type='button';next.style.background='var(--brand)';nav.appendChild(back);nav.appendChild(next);
+  if(STEP===1){c3.appendChild(el('div','h3','بيانات الحساب'));
+    var e1=inp(c3,'الإيميل',F.email,{dir:'ltr',type:'email',ac:'email',ph:'name@mail.com',hint:'تدخل فيه وتوصلك عليه رسائل Vico'});
+    var p1=inp(c3,'رقم الجوال',F.phone,{dir:'ltr',mode:'tel',ph:'05xxxxxxxx',max:10,ac:'tel',hint:'للتواصل معك، وما يظهر للعملاء'});
+    var k1=inp(c3,'كلمة المرور','',{type:'password',ac:'new-password',hint:'6 أحرف أو أكثر'});
+    next.onclick=async function(){msg3.replaceChildren();F.email=e1.value.trim().toLowerCase();F.phone=p1.value.replace(/\s/g,'');saveF();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email))return msg3.appendChild(el('div','err','الإيميل مكتوب غلط'));
+      if(F.email===ADMIN_EMAIL)return msg3.appendChild(el('div','err','هذا إيميل الإدارة'));
+      if(!okPhone(F.phone))return msg3.appendChild(el('div','err','رقم الجوال لازم يبدأ بـ 05 و10 أرقام'));
+      if(k1.value.length<6)return msg3.appendChild(el('div','err','كلمة المرور لازم 6 أحرف أو أكثر'));
+      busy(next,true);try{var r=await signup(F.email,k1.value,{phone:F.phone});if(r.session){STEP=2;render()}else{AUTH='confirm';render()}}catch(x){busy(next,false);msg3.appendChild(el('div','err',errMsg(x)))}}}
+  if(STEP===2){c3.appendChild(el('div','h3','بيانات المتجر'));
+    var n2=inp(c3,'اسم المتجر',F.name,{ph:'مثال: تموينات الريان',max:60,hint:'الاسم ما يتغير بعد الاعتماد إلا عن طريق الإدارة'});n2.oninput=function(){F.name=n2.value;saveF()};
+    if(!F.phone){var p2=inp(c3,'رقم الجوال',F.phone,{dir:'ltr',mode:'tel',ph:'05xxxxxxxx',max:10});p2.oninput=function(){F.phone=p2.value.replace(/\s/g,'');saveF()}}
+    c3.appendChild(el('label','fld','المدينة'));var csel=el('select','inp');csel.setAttribute('aria-label','المدينة');REGIONS.forEach(function(r){var g=document.createElement('optgroup');g.label=r[0];r[1].forEach(function(c){var o=el('option','',c);o.value=c;if((F.city||'الرياض')===c)o.selected=true;g.appendChild(o)});csel.appendChild(g)});
+    csel.onchange=function(){F.city=csel.value;F.branches=[{hood:'',map:''}];saveF();render()};c3.appendChild(csel);
+    c3.appendChild(el('label','fld','القسم'));var cs=el('div','chips');CATS.forEach(function(t){var b=el('button',F.type===t?'on':'',t);b.type='button';b.onclick=function(){F.type=t;saveF();Array.prototype.forEach.call(cs.children,function(k){k.classList.toggle('on',k===b)})};cs.appendChild(b)});c3.appendChild(cs);
+    c3.appendChild(el('label','fld','شعار المتجر (اختياري)'));var lp=el('label','imgpick small');var lf=el('input');lf.type='file';lf.accept='image/*';lf.hidden=true;lp.appendChild(lf);
+    function sl(){lp.replaceChildren(lf);if(F.logo){var im=el('img');im.src=F.logo;im.alt='الشعار';lp.appendChild(im)}else lp.appendChild(el('span','','ارفع'))}sl();
+    lf.onchange=async function(){var f=lf.files[0];if(!f)return;lp.replaceChildren(lf,el('span','','جاري الرفع...'));try{F.logo=await upload('images',f,600);saveF()}catch(x){toast(errMsg(x))}sl()};c3.appendChild(lp);
+    var d2=inp(c3,'رقم السجل التجاري أو وثيقة العمل الحر',F.doc,{dir:'ltr',opt:1,max:30,hint:'يسرّع اعتماد متجرك ويعطيه علامة "موثّق" ✓'});d2.oninput=function(){F.doc=d2.value.trim();saveF()};
+    next.onclick=function(){msg3.replaceChildren();if(!F.name.trim())return msg3.appendChild(el('div','err','اكتب اسم المتجر'));if(!F.type)return msg3.appendChild(el('div','err','اختر القسم'));if(!okPhone(F.phone))return msg3.appendChild(el('div','err','اكتب رقم جوال صحيح'));STEP=3;render()}}
+  if(STEP===3){c3.appendChild(el('div','h3','فروعك ومواقعها'));c3.appendChild(el('p','ms','أضف كل فرع مع رابط موقعه في قوقل ماب. العميل يشوف الفروع اللي في حيّه.'));
+    BR_CITY=F.city||'الرياض';branchesEditor(c3,F.branches,saveF);
+    c3.appendChild(el('p','ms','عندك فروع في كل الرياض؟ راسل الإدارة بعد الاعتماد ونفعّل لك "كل الأحياء".'));
+    next.onclick=function(){msg3.replaceChildren();var e=branchErr(F.branches);if(e)return msg3.appendChild(el('div','err',e));STEP=4;render()}}
+  if(STEP===4){c3.appendChild(el('div','h3','راجع بياناتك'));
+    var t=el('table','ptable');[['الإيميل',S?S.email:F.email],['الجوال',F.phone],['المتجر',F.name],['المدينة',F.city||'الرياض'],['القسم',F.type],['الفروع',F.branches.map(function(b){return b.hood}).join('، ')],['السجل/الوثيقة',F.doc||'—']].forEach(function(r){var tr=el('tr');tr.appendChild(el('th','',r[0]));tr.appendChild(el('td','',r[1]));t.appendChild(tr)});c3.appendChild(t);
+    var tb=el('details','tdet');tb.appendChild(el('summary','','اقرأ الشروط والأحكام'));var tt=el('div','terms');tt.innerHTML=TERMS;tb.appendChild(tt);c3.appendChild(tb);
+    var tp=el('details','tdet');tp.appendChild(el('summary','','اقرأ سياسة الخصوصية'));var tq=el('div','terms');tq.innerHTML=PRIVACY;tp.appendChild(tq);c3.appendChild(tp);
+    var ag=el('label','agree');var cb=el('input');cb.type='checkbox';cb.checked=!!F.agree;cb.onchange=function(){F.agree=cb.checked};ag.appendChild(cb);ag.appendChild(el('span','','قرأت الشروط والأحكام وسياسة الخصوصية وأوافق عليها، وأقر إن بياناتي صحيحة'));c3.appendChild(ag);
+    next.onclick=async function(){msg3.replaceChildren();if(!F.agree)return msg3.appendChild(el('div','err','لازم توافق على الشروط وسياسة الخصوصية'));if(!S)return(AUTH='login',render());
+      var hs=uniq(F.branches.map(function(b){return b.hood}));var loc={};F.branches.forEach(function(b){if(b.map)loc[b.hood]=b.map.trim()});
+      busy(next,true,'جاري الإرسال...');
+      try{await api('/rest/v1/stores',{method:'POST',json:{name:F.name.trim().slice(0,60),phone:F.phone,type:F.type,city:F.city||'الرياض',logo:F.logo||null,doc:F.doc||null,hoods:hs,hood:hs[0],locations:loc,terms_at:new Date().toISOString(),privacy_at:new Date().toISOString()}});
+        try{localStorage.removeItem('ulumSignup')}catch(e){}F=blankF();await start();toast('انرسل طلبك للإدارة ✓')}catch(x){busy(next,false);msg3.appendChild(el('div','err',errMsg(x)))}}}
+  c3.appendChild(msg3);w3.appendChild(nav)}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+function branchErr(list){if(!list.length)return'أضف فرع واحد على الأقل';if(list.some(function(b){return!b.hood}))return'اختر الحي لكل فرع';if(list.some(function(b){return!okMap(b.map)}))return'حط رابط قوقل ماب صحيح لكل فرع (يبدأ بـ https://maps.app.goo.gl)';var hs=list.map(function(b){return b.hood});if(uniq(hs).length!==hs.length)return'فيه حي مكرر، كل فرع في حي';return''}
+function branchesEditor(c,list,onchg){var box=el('div');c.appendChild(box);
+  function draw(){box.replaceChildren();list.forEach(function(br,i){var b=el('div','branch');var hh=el('div','subh');hh.appendChild(el('b','','الفرع '+(i+1)));if(list.length>1){var x=el('button','lnk','حذف');x.type='button';x.onclick=function(){list.splice(i,1);onchg();draw()};hh.appendChild(x)}b.appendChild(hh);
+    if(BR_CITY==='الرياض'){var sel=el('select','inp');sel.setAttribute('aria-label','حي الفرع '+(i+1));var o0=el('option','','اختر الحي');o0.value='';sel.appendChild(o0);HOODS.forEach(function(h){var o=el('option','',h);o.value=h;if(br.hood===h)o.selected=true;sel.appendChild(o)});sel.onchange=function(){br.hood=sel.value;onchg()};b.appendChild(sel)}
+    else{var hi=el('input','inp');hi.placeholder='اسم الحي (مثال: الروضة)';hi.maxLength=40;hi.value=br.hood||'';hi.setAttribute('aria-label','حي الفرع '+(i+1));hi.oninput=function(){br.hood=hi.value.trim().replace(/^حي\s+/,'');onchg()};b.appendChild(hi)}
+    var gd=el('button','lnk','حدد الحي من موقعي');gd.type='button';gd.onclick=function(){gd.textContent='جاري التحديد...';locateArea(function(a,err){gd.textContent='حدد الحي من موقعي';if(!a)return toast(err);if(a.city!==BR_CITY)return toast('موقعك في '+a.city+'، غيّر المدينة فوق أول');if(!a.hood)return toast('ما عرفنا اسم الحي، اكتبه بنفسك');br.hood=a.hood;onchg();draw()})};b.appendChild(gd);
+    var mp=el('input','inp');mp.dir='ltr';mp.placeholder='رابط قوقل ماب (maps.app.goo.gl/...)';mp.setAttribute('aria-label','رابط موقع الفرع '+(i+1));mp.value=br.map||'';mp.style.marginTop='6px';mp.oninput=function(){br.map=mp.value.trim();onchg()};b.appendChild(mp);box.appendChild(b)});
+    var ad=el('button','btn ln fl','+ إضافة فرع');ad.type='button';ad.onclick=function(){list.push({hood:'',map:''});onchg();draw()};box.appendChild(ad)}
+  draw()}
+
+/* ================= بداية الجلسة ================= */
+async function start(){
+  if(!S){AUTH='login';ST=null;return render()}
+  if(S.email===ADMIN_EMAIL){logoutS();AUTH='login';render();return toast('هذا حساب الإدارة، ادخل من شاشة الإدارة')}
+  $('view').replaceChildren(el('div','loading','جاري التحميل...'));
+  try{var rows=await api('/rest/v1/stores?select=*&user_id=eq.'+S.id);ST=rows[0]||null;
+    var s=await api('/rest/v1/settings?select=*&id=eq.1');SET=s[0]||{price3:5,price7:10,pack_price:40,pack_n:10,bank:'',iban:'',account_name:'',support:''};
+    if(!ST){AUTH='signup';STEP=2;return render()}
+    await reload();render();
+    clearInterval(POLL);POLL=setInterval(pollMsgs,20000);
+  }catch(x){$('view').replaceChildren();var d=el('div','dempty');d.appendChild(el('b','','ما قدرنا نحمّل بياناتك'));d.appendChild(el('p','',errMsg(x)));var b=el('button','btn','حاول مرة ثانية');b.type='button';b.onclick=start;d.appendChild(b);$('view').appendChild(d)}}
+async function reload(){
+  var since=new Date(Date.now()-30*D).toISOString();
+  var r=await Promise.all([api('/rest/v1/stores?select=*&user_id=eq.'+S.id),api('/rest/v1/Offers?select=*&user_id=eq.'+S.id+'&order=id.desc&limit=200'),api('/rest/v1/products?select=*&user_id=eq.'+S.id+'&order=id.asc'),
+    api('/rest/v1/ledger?select=*&user_id=eq.'+S.id+'&order=id.desc&limit=50'),api('/rest/v1/topups?select=*&user_id=eq.'+S.id+'&order=id.desc&limit=20'),api('/rest/v1/messages?select=*&user_id=eq.'+S.id+'&order=id.asc&limit=300'),
+    api('/rest/v1/events?select=type,offer_id,hood,created_at&store_id=eq.'+S.id+'&created_at=gte.'+encodeURIComponent(since)+'&limit=5000')]);
+  ST=r[0][0]||ST;if(!MOT)setTimeout(function(){loadMOrd(true)},300);try{QUOTA=await rpc('my_quota',{})}catch(e){QUOTA={plan:'free',n:0,used:0}}OFFERS=r[1].map(function(o){o.p=num(o.price);o.w=num(o.was_price);o.end=o.end_at?new Date(o.end_at).getTime():0;return o});PRODS=r[2];LEDGER=r[3];TOPUPS=r[4];MSGS=r[5];EVENTS=r[6]}
+async function pollMsgs(){if(!S||!ST)return;try{var m=await api('/rest/v1/messages?select=*&user_id=eq.'+S.id+'&order=id.asc&limit=300');var changed=m.length!==MSGS.length;MSGS=m;
+  if(changed){if(TAB==='chat'){markRead();render(true)}else{var old=document.activeElement;render(true);if(old&&old.id&&$(old.id))$(old.id).focus()}}}catch(e){}}
+function unread(){return MSGS.filter(function(m){return m.from_admin&&!m.read_store}).length}
+async function markRead(){var ids=MSGS.filter(function(m){return m.from_admin&&!m.read_store}).map(function(m){return m.id});if(!ids.length)return;MSGS.forEach(function(m){if(m.from_admin)m.read_store=true});
+  try{await api('/rest/v1/messages?id=in.('+ids.join(',')+')',{method:'PATCH',json:{read_store:true}})}catch(e){}}
+
+
+/* ================= النقاط والمسح ================= */
+var LOYP=undefined,LSCANS=null;
+var TPL={'كوفي':{visits_on:true,visits_n:6,visits_reward:'قهوة مجانية'},'شاهي':{visits_on:true,visits_n:6,visits_reward:'شاهي مجاني'},'مخابز وحلويات':{visits_on:true,visits_n:8,visits_reward:'قطعة مجانية'},'عصائر وآيسكريم':{visits_on:true,visits_n:6,visits_reward:'عصير مجاني'},
+  'مطاعم':{visits_on:true,visits_n:8,visits_reward:'وجبة مجانية'},'حلاق':{visits_on:true,visits_n:6,visits_reward:'حلاقة مجانية'},'مغسلة سيارات':{visits_on:true,visits_n:5,visits_reward:'غسلة مجانية'},
+  'مغسلة ملابس':{spend_on:true,spend_x:150,spend_pct:15},'سوبرماركت':{spend_on:true,spend_x:300,spend_pct:5},'بقالات':{spend_on:true,spend_x:200,spend_pct:5},'خضار وفواكه':{spend_on:true,spend_x:200,spend_pct:5},'ملحمة ودواجن':{spend_on:true,spend_x:300,spend_pct:5},
+  'أجهزة كهربائية':{tier_on:true,pct_silver:3,pct_gold:5,pct_plat:8,pct_dia:10},'صيانة جوالات':{tier_on:true,pct_silver:5,pct_gold:10,pct_plat:15,pct_dia:20},'أدوات منزلية':{tier_on:true,pct_silver:3,pct_gold:5,pct_plat:8,pct_dia:10},'عطور وبخور':{tier_on:true,pct_silver:5,pct_gold:10,pct_plat:15,pct_dia:20},'محطة وقود':{},'قطع غيار وصيانة سيارات':{tier_on:true,pct_silver:3,pct_gold:5,pct_plat:8,pct_dia:10},'بصريات':{tier_on:true,pct_silver:5,pct_gold:10,pct_plat:15,pct_dia:20},'تأجير':{tier_on:true,pct_silver:5,pct_gold:10,pct_plat:15,pct_dia:20}};
+function loyDefaults(){var d={visits_on:false,visits_n:6,visits_reward:'',spend_on:false,spend_x:200,spend_pct:10,tier_on:false,pct_silver:0,pct_gold:0,pct_plat:0,pct_dia:0,cap_sar:0,min_bill:0,budget:0,welcome_on:false,welcome_sar:10,welcome_min:30},t=ST.type in TPL?TPL[ST.type]:{visits_on:true,visits_n:6,visits_reward:'مكافأة مجانية'};Object.keys(t).forEach(function(k){d[k]=t[k]});return d}
+var LREP=null;
+async function loadLoy(){try{var r=await api('/rest/v1/loyalty?store_id=eq.'+S.id+'&select=*');LOYP=r[0]||null}catch(e){LOYP=null}
+  try{LREP=LOYP?await rpc('store_report',{}):null}catch(e){LREP=null}
+  try{LSCANS=await api('/rest/v1/scans?store_id=eq.'+S.id+'&select=*&order=created_at.desc&limit=200')}catch(e){LSCANS=[]}}
+function scanBtn(w){if(!LOYP||ST.off||myPlan()==='free')return;var b=el('button','scanbig');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>';var t=el('span');t.appendChild(el('b','','امسح كود العميل'));t.appendChild(el('small','','سجّل زيارته ونقاطه بثواني'));b.appendChild(t);b.onclick=openScan;w.appendChild(b)}
+function tLoy(w){if(myPlan()==='free'){w.appendChild(lockCard('برنامج النقاط','الأختام في الباقة الأساسية، والبرنامج الكامل (خصم العضويات وهدية أول زيارة) في الاحترافية.'));return}if(LOYP===undefined){w.appendChild(el('div','loading','...'));loadLoy().then(function(){if(TAB==='loy')render(true)});return}
+  if(LOYP){var R=LREP||{};var rc=card();rc.appendChild(el('div','h3','تقرير هذا الشهر'));var g=el('div','kpis k4');
+    [[R.customers||0,'عميل'],[R.new_customers||0,'عميل جديد'],[ar(+(+R.sales||0).toFixed(0)),'مبيعات (ر.س)'],[ar(+(+R.disc||0).toFixed(0)),'خصومات (ر.س)']].forEach(function(z){var d=el('div','kpi');d.appendChild(el('b','',String(z[0])));d.appendChild(el('span','',z[1]));g.appendChild(d)});rc.appendChild(g);
+    var ln=[];if(R.returning)ln.push(R.returning+' عميل رجع لك أكثر من مرة');if(R.welcome)ln.push(R.welcome+' هدية أول زيارة');if(R.rewards)ln.push(R.rewards+' مكافأة أختام');if(+R.budget)ln.push('الميزانية: صرفت '+ar(+(+R.disc).toFixed(0))+' من '+ar(+R.budget)+' ر.س');
+    if(+R.sales>0)ln.unshift('الخصم = '+Math.round(+R.disc/+R.sales*100)+'% من مبيعات عملاء النقاط');if(ln.length)rc.appendChild(el('p','ms',ln.join(' · ')));w.appendChild(rc)}
+  else{var intro=card();intro.appendChild(el('div','h3','برنامج النقاط — مجاني'));intro.appendChild(el('p','','خلّ عملاءك يرجعون لك: كل ما اشتروا، يجمعون نقاط ويطلعون عضويتهم، وأنت تعطيهم المكافأة اللي تختارها.'));
+    var ol=el('ol','steps3');['اختر القالب اللي يناسبك تحت واضغط "تفعيل".','العميل يعرض كوده من تطبيق Vico.','تمسحه بكاميرا جوالك أو تكتب رقمه، وتكتب المبلغ. خلاص!'].forEach(function(t){ol.appendChild(el('li','',t))});intro.appendChild(ol);w.appendChild(intro)}
+  var P=LOYDRAFT||(LOYP?Object.assign({},LOYP):loyDefaults()),MX=(SET&&SET.max_discount)||50;
+  tplCard(w,P,MX);
+  var c=card();w.appendChild(c);c.appendChild(el('div','h3',LOYP?'إعدادات البرنامج':'اختر القالب'));if(P.bill_on===undefined)P.bill_on=true;
+  var bm=el('div','billm');bm.appendChild(el('b','','وش يسوي الكاشير عند المسح؟'));var bg=el('div','mchips');[[true,'يكتب مبلغ الفاتورة'],[false,'يسجل زيارة بس']].forEach(function(o){var b=el('button',P.bill_on===o[0]?'on':'',o[1]);b.type='button';b.onclick=function(){if(P.bill_on===o[0])return;P.bill_on=o[0];if(!o[0]){P.spend_on=false;P.tier_on=false;P.welcome_on=false;if(P.ch_kind==='spend')P.ch_kind='visits';if(P.ch_type==='pct'||+P.ch_pct>0){P.ch_type='free';P.ch_pct=0;if(!String(P.ch_text||'').trim())P.ch_text=P.visits_reward||'هدية مجانية'}['gold','plat','dia'].forEach(function(k){P['g_'+k+'_pct']=0});if(!['gold','plat','dia'].some(function(k){return String(P['g_'+k+'_text']||'').trim()}))P.g_on=false}LOYDRAFT=P;render(true)};bg.appendChild(b)});bm.appendChild(bg);
+  bm.appendChild(el('small','tnote',P.bill_on?'المبلغ يحسب الخصم والنقاط لحاله، ويفعّل خصومات المشتريات والعضويات.':'أسرع للكاشير: يمسح ويضغط تسجيل. العميل ياخذ نقاط الزيارة والأختام والتحدي بس.'));c.appendChild(bm);
+  function box(key,title,desc,body){var b=el('div','tplc'+(P[key]?' on':''));var hd=el('label','tplh');var cb=el('input');cb.type='checkbox';cb.checked=!!P[key];cb.onchange=function(){P[key]=cb.checked;b.classList.toggle('on',cb.checked)};hd.appendChild(cb);var tx=el('span');tx.appendChild(el('b','',title));tx.appendChild(el('small','',desc));hd.appendChild(tx);b.appendChild(hd);var bd=el('div','tplb');body(bd);b.appendChild(bd);c.appendChild(b)}
+  function num(p,lbl,k,min,max,suf){var r=el('div','nrow');r.appendChild(el('span','',lbl));var i=el('input','inp');i.type='number';i.inputMode='numeric';i.min=min;i.max=max;i.value=P[k];i.setAttribute('aria-label',lbl);i.oninput=function(){P[k]=i.value===''?'':+i.value};r.appendChild(i);if(suf)r.appendChild(el('em','',suf));p.appendChild(r);return i}
+  if(P.bill_on){if(!P.p_rate)P.p_rate=1;if(!Array.isArray(P.rw_items))P.rw_items=[];box('p_on','شريك Vico','تختار نسبة من فاتورة العميل ترجع له نقاط يصرفها عندك. كل ما زادت نسبتك، طلعت أعلى للعملاء.',function(p){
+    var r=el('div','nrow');r.appendChild(el('span','','نسبتك'));var g=el('div','mchips');var inf=el('small','tnote');[0.5,1,1.5,2,2.5,3,4,5,6,7].forEach(function(v){var b=el('button',+P.p_rate===v?'on':'',v+'%');b.type='button';b.onclick=function(){P.p_rate=v;Array.prototype.forEach.call(g.children,function(x){x.classList.toggle('on',x===b)});upd()};g.appendChild(b)});r.appendChild(g);p.appendChild(r);p.appendChild(inf);
+    var lst=el('div','rwl');p.appendChild(el('b','rwh','مكافآتك (يصرفها العميل بنقاطه)'));p.appendChild(lst);var add=el('button','lnk','+ إضافة مكافأة');add.type='button';add.onclick=function(){if(P.rw_items.length>=10)return;P.rw_items.push({n:'',p:''});drawL()};p.appendChild(add);
+    p.appendChild(el('small','tnote','تكتب اسم المنتج وسعره بس، والنقاط تنحسب لحالها: كل 1 ريال = 100 نقطة.'));
+    function upd(){var v=+P.p_rate,bn=vBonus(v);inf.textContent='مستواك: '+vTier(v)+'. كل 100 ريال: العميل ياخذ '+Math.round(100*v*0.75)+' نقطة، وينخصم من رصيدك '+v+' ر.س.'+(bn?' وكل شحن تاخذ عليه +'+bn+'% زيادة.':'')+' رصيدك الحين: '+ar(+ST.balance||0)+' ر.س'}
+    function drawL(){lst.replaceChildren();P.rw_items.forEach(function(it,k){var rr=el('div','rwr');var n=el('input','inp');n.maxLength=40;n.placeholder='قهوة';n.value=it.n||'';n.setAttribute('aria-label','اسم المكافأة');n.oninput=function(){it.n=n.value};var pr=el('input','inp rwp');pr.type='number';pr.inputMode='decimal';pr.min=1;pr.max=1000;pr.placeholder='السعر';pr.value=it.p||'';pr.setAttribute('aria-label','السعر بالريال');var pt=el('em','',it.p?ar(Math.round(+it.p*100))+' نقطة':'');pr.oninput=function(){it.p=pr.value===''?'':+pr.value;pt.textContent=+it.p>0?ar(Math.round(+it.p*100))+' نقطة':''};var of=el('input','inp rwp');of.type='number';of.inputMode='decimal';of.min=1;of.placeholder='عرض';of.title='سعر عرض النقاط بالريال (اختياري، أقل من السعر)';of.value=it.o||'';of.setAttribute('aria-label','سعر العرض بالريال، اختياري');of.oninput=function(){it.o=of.value===''?'':+of.value};var dl=el('button','rwx','✕');dl.type='button';dl.setAttribute('aria-label','حذف');dl.onclick=function(){P.rw_items.splice(k,1);drawL()};rr.appendChild(n);rr.appendChild(pr);rr.appendChild(of);rr.appendChild(pt);rr.appendChild(dl);lst.appendChild(rr)});if(!P.rw_items.length)lst.appendChild(el('small','tnote','ما أضفت مكافآت للحين.'))}
+    upd();drawL()})}
+  box('visits_on','زيارات','مثل: 6 زيارات والسابعة مجانية. يناسب الكافيهات والمغاسل والحلاقين.',function(p){num(p,'عدد الزيارات','visits_n',2,50,'زيارات');var r=el('div','nrow');r.appendChild(el('span','','المكافأة'));var i=el('input','inp');i.maxLength=60;i.value=P.visits_reward||'';i.placeholder='قهوة مجانية';i.setAttribute('aria-label','المكافأة');i.oninput=function(){P.visits_reward=i.value};r.appendChild(i);p.appendChild(r)});
+  if(myPlan()==='pro'){
+  if(P.bill_on){
+  box('spend_on','مشتريات','إذا وصلت مشترياته مبلغ معيّن، ياخذ خصم على الزيارة الجاية. يناسب البقالات والسوبرماركت.',function(p){num(p,'إذا اشترى بـ','spend_x',10,100000,'ر.س');num(p,'ياخذ خصم','spend_pct',1,MX,'%')});
+  box('tier_on','خصم العضويات','خصم ثابت حسب عضوية العميل. يناسب الأجهزة والمحلات الكبيرة.',function(p){num(p,'فضي','pct_silver',0,MX,'%');num(p,'ذهبي','pct_gold',0,MX,'%');num(p,'بلاتيني','pct_plat',0,MX,'%');num(p,'ألماسي','pct_dia',0,MX,'%')});
+  box('welcome_on','هدية أول زيارة','خصم بالريال لأول مرة يشتري العميل منك. يجيب لك عملاء جدد.',function(p){num(p,'قيمة الهدية','welcome_sar',1,1000,'ر.س');num(p,'على فاتورة من','welcome_min',0,100000,'ر.س')});
+  }
+  function chips(p,lbl,k,opts,after){var r=el('div','nrow');r.appendChild(el('span','',lbl));var g=el('div','mchips');opts.forEach(function(o){var b=el('button',P[k]===o[0]?'on':'',o[1]);b.type='button';b.onclick=function(){P[k]=o[0];Array.prototype.forEach.call(g.children,function(x){x.classList.toggle('on',x===b)});if(after)after()};g.appendChild(b)});r.appendChild(g);p.appendChild(r)}
+  function txt(p,lbl,k,ph){var r=el('div','nrow');r.appendChild(el('span','',lbl));var i=el('input','inp');i.maxLength=60;i.value=P[k]||'';i.placeholder=ph;i.setAttribute('aria-label',lbl);i.oninput=function(){P[k]=i.value};r.appendChild(i);p.appendChild(r);return i}
+  box('ch_on','تحدي الشهر','العميل اللي يحقق الهدف في محلك خلال الشهر يفوز بجايزة. يرجّع العملاء أكثر من مرة.',function(p){if(!P.ch_kind)P.ch_kind='visits';P.ch_type=P.ch_type||(+P.ch_pct>0?'pct':'free');
+    var tg;chips(p,'الهدف','ch_kind',P.bill_on?[['visits','عدد زيارات'],['spend','مبلغ مشتريات']]:[['visits','عدد زيارات']],function(){tg.nextSibling.textContent=P.ch_kind==='spend'?'ر.س':'زيارات'});tg=num(p,'يوصل','ch_target',2,100000,P.ch_kind==='spend'?'ر.س':'زيارات');
+    var pt=el('div'),pc=el('div');chips(p,'الجايزة','ch_type',P.bill_on?[['free','شي مجاني'],['pct','خصم %']]:[['free','شي مجاني']],function(){pt.hidden=P.ch_type!=='free';pc.hidden=P.ch_type!=='pct'});p.appendChild(pt);p.appendChild(pc);
+    txt(pt,'وش الجايزة؟','ch_text','وجبة مجانية');num(pc,'نسبة الخصم','ch_pct',1,50,'%');num(pc,'بحد أقصى','ch_cap',0,100000,'ر.س');pt.hidden=P.ch_type!=='free';pc.hidden=P.ch_type!=='pct';
+    num(p,'أقصى عدد فائزين بالشهر','ch_max',0,100000,'(0 = بدون حد)');p.appendChild(el('small','tnote','العميل يفوز مرة وحدة بالشهر، وجايزته صالحة 7 أيام.'))});
+  box('g_on','هدايا العضويات الكبيرة','هدية شهرية لأفضل عملاء الحي. اكتب هدية أو حط نسبة خصم، وخلّ الخانة فاضية إذا ما تبي.',function(p){[['ذهبي','gold'],['بلاتيني','plat'],['ألماسي','dia']].forEach(function(z){var r=el('div','grow');r.appendChild(el('span','tp '+trc(z[0]),z[0]));var i=el('input','inp');i.maxLength=60;i.value=P['g_'+z[1]+'_text']||'';i.placeholder='مثل: مشروب مجاني';i.setAttribute('aria-label','هدية '+z[0]);i.oninput=function(){P['g_'+z[1]+'_text']=i.value};r.appendChild(i);
+      var q=el('input','inp gpct');q.hidden=P.bill_on===false;q.type='number';q.inputMode='numeric';q.min=0;q.max=50;q.placeholder='%';q.value=+P['g_'+z[1]+'_pct']||'';q.setAttribute('aria-label','خصم '+z[0]+' %');q.oninput=function(){P['g_'+z[1]+'_pct']=q.value===''?0:+q.value};r.appendChild(q);p.appendChild(r)});
+    num(p,'أعلى خصم للهدية','g_cap',0,100000,'ر.س');p.appendChild(el('small','tnote','العميل ياخذ هدية عضويته الأعلى، مرة وحدة بالشهر. إذا حطيت نسبة، تتقدم على النص.'))});
+  c.appendChild(el('p','ms','أعلى خصم مسموح: '+MX+'%. تقدر تفعّل أكثر من قالب مع بعض، أو ولا واحد (العميل يجمع نقاط بس). كل ريال = نقطة للعميل، وكل زيارة = 10 نقاط (مرة باليوم) تلقائيًا ومن Vico، ما تكلفك شي.'));
+  var pc=el('div','prot');pc.appendChild(el('b','','حماية محلك'));pc.appendChild(el('small','','عشان ما تخسر: الخصومات ما تجتمع (ياخذ العميل الأكبر بس)، وتقدر تحط حدود. خلّها 0 إذا ما تبي حد.'));
+  num(pc,'أعلى خصم بالريال لكل زيارة','cap_sar',0,100000,'ر.س');num(pc,'أقل فاتورة لخصم العضوية','min_bill',0,100000,'ر.س');num(pc,'ميزانية الخصومات بالشهر','budget',0,10000000,'ر.س');c.appendChild(pc);
+  }else{c.appendChild(lockCard('المشتريات وخصم العضويات وهدية أول زيارة','هذي في الباقة الاحترافية. الأساسية فيها الأختام بس.'))}
+  var m=el('div');c.appendChild(m);var sv=el('button','btn fl',LOYP?'حفظ':'تفعيل برنامج النقاط');sv.type='button';sv.style.marginTop='10px';sv.disabled=!!ST.off;
+  sv.onclick=async function(){m.replaceChildren();if(P.welcome_on&&!(P.welcome_sar>=1&&P.welcome_sar<=1000))return m.appendChild(el('div','err','قيمة الهدية بين 1 و 1000 ر.س'));if(['cap_sar','min_bill','budget','welcome_min'].some(function(k){return !(+P[k]>=0)}))return m.appendChild(el('div','err','الحدود لازم أرقام صفر أو أكثر'));
+    if(P.p_on&&P.bill_on!==false){var rwi=(P.rw_items||[]).filter(function(x){return String(x.n||'').trim()||x.p});if(!rwi.length)return m.appendChild(el('div','err','أضف مكافأة وحدة على الأقل لبرنامج الشريك'));if(rwi.some(function(x){return !String(x.n||'').trim()||!(+x.p>0&&+x.p<=1000)}))return m.appendChild(el('div','err','كل مكافأة تحتاج اسم وسعر من 1 إلى 1000 ر.س'))}
+    if(P.visits_on&&!(P.visits_n>=2&&P.visits_n<=50))return m.appendChild(el('div','err','عدد الزيارات بين 2 و 50'));if(P.visits_on&&!String(P.visits_reward||'').trim())return m.appendChild(el('div','err','اكتب المكافأة، مثل: قهوة مجانية'));
+    if(P.spend_on&&!(P.spend_x>=10&&P.spend_pct>=1&&P.spend_pct<=MX))return m.appendChild(el('div','err','تأكد من مبلغ المشتريات ونسبة الخصم (1 إلى '+MX+'%)'));
+    if(P.tier_on&&!['pct_silver','pct_gold','pct_plat','pct_dia'].some(function(k){return P[k]>0}))return m.appendChild(el('div','err','حط خصم لعضوية وحدة على الأقل'));
+    if(['pct_silver','pct_gold','pct_plat','pct_dia'].some(function(k){return P[k]>MX||P[k]<0}))return m.appendChild(el('div','err','الخصم بين 0 و '+MX+'%'));
+    if(P.ch_on&&P.ch_type==='free'&&!String(P.ch_text||'').trim())return m.appendChild(el('div','err','اكتب جايزة التحدي'));if(P.ch_on&&P.ch_type==='pct'&&!(P.ch_pct>=1&&P.ch_pct<=50))return m.appendChild(el('div','err','خصم التحدي من 1 إلى 50%'));if(P.ch_on&&!(+P.ch_target>=2))return m.appendChild(el('div','err','هدف التحدي لازم 2 أو أكثر'));
+    if(['g_gold_pct','g_plat_pct','g_dia_pct'].some(function(k){return +P[k]<0||+P[k]>50}))return m.appendChild(el('div','err','خصم الهدايا من 0 إلى 50%'));if(P.g_on&&!['gold','plat','dia'].some(function(k){return String(P['g_'+k+'_text']||'').trim()||+P['g_'+k+'_pct']>0}))return m.appendChild(el('div','err','حط هدية لعضوية وحدة على الأقل'));
+    if(myPlan()!=='pro'){P.spend_on=false;P.tier_on=false;P.welcome_on=false;P.ch_on=false;P.g_on=false}var body={p_on:!!P.p_on&&P.bill_on!==false,p_rate:Math.min(7,Math.max(0.5,+P.p_rate||1)),rw_items:(P.rw_items||[]).filter(function(x){return String(x.n||'').trim()&&+x.p>0}).map(function(x){var o={n:String(x.n).trim(),p:+x.p};if(+x.o>0&&+x.o<+x.p)o.o=+x.o;return o}),visits_on:!!P.visits_on,visits_n:+P.visits_n||6,visits_reward:String(P.visits_reward||'').trim(),spend_on:!!P.spend_on,spend_x:+P.spend_x||200,spend_pct:+P.spend_pct||10,tier_on:!!P.tier_on,pct_silver:+P.pct_silver||0,pct_gold:+P.pct_gold||0,pct_plat:+P.pct_plat||0,pct_dia:+P.pct_dia||0,cap_sar:+P.cap_sar||0,min_bill:+P.min_bill||0,budget:+P.budget||0,welcome_on:!!P.welcome_on,welcome_sar:+P.welcome_sar||10,welcome_min:+P.welcome_min||0,
+      bill_on:P.bill_on!==false,ch_on:!!P.ch_on,ch_kind:P.ch_kind==='spend'?'spend':'visits',ch_target:Math.max(2,+P.ch_target||5),ch_text:P.ch_type==='pct'?'':String(P.ch_text||'').trim().slice(0,60),ch_pct:P.ch_type==='pct'?+P.ch_pct||0:0,ch_cap:+P.ch_cap||0,ch_max:+P.ch_max||0,
+      g_on:!!P.g_on,g_gold_text:String(P.g_gold_text||'').trim().slice(0,60),g_gold_pct:+P.g_gold_pct||0,g_plat_text:String(P.g_plat_text||'').trim().slice(0,60),g_plat_pct:+P.g_plat_pct||0,g_dia_text:String(P.g_dia_text||'').trim().slice(0,60),g_dia_pct:+P.g_dia_pct||0,g_cap:+P.g_cap||0};busy(sv,true);
+    try{if(LOYP)await api('/rest/v1/loyalty?store_id=eq.'+S.id,{method:'PATCH',json:body});else{body.store_id=S.id;await api('/rest/v1/loyalty',{method:'POST',json:body})}
+      LOYDRAFT=null;var first=!LOYP;await loadLoy();render(true);toast(first?'تفعّل برنامج النقاط':'انحفظ ✓')}catch(x){busy(sv,false);m.appendChild(el('div','err',errMsg(x)))}};c.appendChild(sv);
+  if(!LOYP)return;
+  w.appendChild(el('div','h3','آخر عمليات المسح'));if(!LSCANS.length)w.appendChild(el('div','dempty','ما فيه مسح للحين. اضغط "امسح كود العميل" أول ما يجيك عميل.'));
+  var l=el('div','plist');LSCANS.slice(0,30).forEach(function(s){var r=el('div','prow');var pe=el('span','pe');pe.innerHTML=uic('coin',22,'#141414');r.appendChild(pe);var n=el('span','pn','عميل '+s.tier+' · '+ar(+(s.bill||s.amount))+' ر.س'+(+s.disc_sar?' · خصم '+ar(+s.disc_sar):''));n.appendChild(el('small','unit',new Date(s.created_at).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'})+(s.note?' · '+s.note:'')));r.appendChild(n);r.appendChild(el('span','pp','+'+s.points));l.appendChild(r)});w.appendChild(l);
+  var lc=card();w.appendChild(lc);lc.appendChild(el('div','h3','موقع المحل على الخريطة'));lc.appendChild(el('p','ms','عشان يطلع محلك للعملاء القريبين في خريطة Vico.'));locPicker(lc)}
+/* قوالب جاهزة لكل قطاع (اقتراحات يقدر التاجر يعدلها) */
+var LOYDRAFT=null,LTPL={
+ 'تموينات':{r:'خصم 10 ر.س',n:10,pro:{spend_on:true,spend_x:300,spend_pct:5,tier_on:true,pct_silver:2,pct_gold:3,pct_plat:5,pct_dia:7,cap_sar:25,min_bill:50,welcome_on:true,welcome_sar:10,welcome_min:50},why:'هامش الربح قليل: خصومات صغيرة وسقف واضح، والمشتريات تكافئ العميل الدائم.'},
+ 'مطاعم':{r:'وجبة مجانية',n:6,pro:{tier_on:true,pct_silver:5,pct_gold:8,pct_plat:10,pct_dia:15,cap_sar:20,min_bill:0,welcome_on:true,welcome_sar:10,welcome_min:25},why:'الزيارات المتكررة أهم شي: أختام + هدية أول زيارة تجيب عملاء جدد.'},
+ 'كافيهات':{r:'مشروب مجاني',n:6,pro:{tier_on:true,pct_silver:5,pct_gold:8,pct_plat:10,pct_dia:15,cap_sar:20,min_bill:0,welcome_on:true,welcome_sar:10,welcome_min:25},why:'الزيارات المتكررة أهم شي: أختام + هدية أول زيارة تجيب عملاء جدد.'},
+ 'صحة وجمال':{r:'خدمة مجانية',n:5,pro:{tier_on:true,pct_silver:5,pct_gold:8,pct_plat:10,pct_dia:15,cap_sar:50,min_bill:30,welcome_on:true,welcome_sar:15,welcome_min:50},why:'العميل يرجع كل كم أسبوع: أختام للخدمة وخصم عضوية معقول.'},
+ 'تقنية وأجهزة':{r:'فحص مجاني',n:5,pro:{tier_on:true,pct_silver:3,pct_gold:5,pct_plat:8,pct_dia:10,cap_sar:100,min_bill:100,welcome_on:true,welcome_sar:20,welcome_min:150},why:'الفواتير كبيرة: نسب صغيرة مع سقف بالريال وأقل فاتورة تحمي محلك.'},
+ 'سيارات ووقود':{r:'غسلة مجانية',n:5,pro:{tier_on:true,pct_silver:3,pct_gold:5,pct_plat:7,pct_dia:10,cap_sar:30,min_bill:0,welcome_on:true,welcome_sar:10,welcome_min:40},why:'خدمة متكررة: أختام للغسيل وخصم بسيط للعضويات.'},
+ 'خدمات':{r:'خدمة مجانية',n:8,pro:{tier_on:true,pct_silver:5,pct_gold:8,pct_plat:10,pct_dia:12,cap_sar:30,min_bill:0,welcome_on:true,welcome_sar:10,welcome_min:30},why:'أختام على عدد الطلبات، وخصم عضوية للعملاء الدائمين.'},
+ 'بيت وهدايا':{r:'هدية مجانية',n:8,pro:{spend_on:true,spend_x:400,spend_pct:10,tier_on:true,pct_silver:3,pct_gold:5,pct_plat:8,pct_dia:10,cap_sar:40,min_bill:50,welcome_on:true,welcome_sar:15,welcome_min:100},why:'المشتريات متباعدة: مكافأة على مجموع المشتريات أنسب من الأختام.'}};
+var LTYPE_R={'كوفي':'قهوة مجانية','شاهي':'شاهي مجاني','مطاعم':'وجبة مجانية','عصائر وآيسكريم':'عصير مجاني','حلاق':'حلاقة مجانية','مشغل نسائي':'خدمة مجانية','مغسلة سيارات':'غسلة مجانية','مغسلة ملابس':'غسيل 3 قطع مجانًا','مخابز وحلويات':'قطعة حلا مجانية','خياط':'تعديل مجاني'};
+function tplCard(w,P,MX){var sec=sectorOf(ST.type),T=LTPL[sec]||LTPL['خدمات'],pro=myPlan()==='pro';var c=card();c.classList.add('tplx');w.appendChild(c);
+  var h=el('div','tplxh');var ic=el('span','tplxi');ic.innerHTML=uic('spark',20,'#141414');h.appendChild(ic);var tx=el('div');tx.appendChild(el('b','','قالب جاهز لنشاطك: '+sec));tx.appendChild(el('small','',T.why));h.appendChild(tx);c.appendChild(h);
+  var rw=LTYPE_R[ST.type]||T.r,ln=['الأختام: '+T.n+' زيارات = '+rw];
+  if(pro){var q=T.pro;if(q.spend_on)ln.push('المشتريات: كل '+q.spend_x+' ر.س = خصم '+Math.min(q.spend_pct,MX)+'%');ln.push('العضويات: '+[q.pct_silver,q.pct_gold,q.pct_plat,q.pct_dia].map(function(x){return Math.min(x,MX)+'%'}).join(' / '));ln.push('هدية أول زيارة: '+q.welcome_sar+' ر.س على '+q.welcome_min+' ر.س');ln.push('سقف الخصم: '+q.cap_sar+' ر.س'+(q.min_bill?' · أقل فاتورة '+q.min_bill+' ر.س':''))}
+  var ul=el('ul','tplxl');ln.forEach(function(t){ul.appendChild(el('li','',t))});c.appendChild(ul);
+  var b=el('button','btn ln fl','طبّق القالب');b.type='button';b.onclick=function(){var d=Object.assign({},P,{visits_on:!pro||!T.pro.spend_on,visits_n:T.n,visits_reward:rw});
+    if(pro){d=Object.assign(d,T.pro);['pct_silver','pct_gold','pct_plat','pct_dia','spend_pct'].forEach(function(k){if(d[k]!=null)d[k]=Math.min(+d[k],MX)})}LOYDRAFT=d;render(true);toast('تطبّق القالب. راجعه واضغط '+(LOYP?'"حفظ"':'"تفعيل"'))};c.appendChild(b)}
+function locPicker(c){var lat=ST.lat,lng=ST.lng,box=el('div','lmap');c.appendChild(box);var mp=osmMap(box,{lat:lat||24.7136,lng:lng||46.6753,zoom:lat?16:11,onTap:function(a,b){set(a,b)}});var pin=null;
+  function set(a,b){lat=+a.toFixed(6);lng=+b.toFixed(6);if(pin){pin.lat=lat;pin.lng=lng;mp.redraw()}else pin=mp.add({lat:lat,lng:lng,cls:'pick',label:'',title:'محلك'});st.textContent='✓ تم تحديد الموقع'}
+  var st=el('p','ms',lat?'✓ موقعك محدد. اضغط على الخريطة لتغييره.':'اضغط على مكان محلك في الخريطة، أو استخدم موقعي الحالي.');c.appendChild(st);if(lat)set(lat,lng);
+  var r=el('div','abtns2');var g=el('button','btn ln','موقعي الحالي');g.type='button';g.onclick=function(){if(!navigator.geolocation)return toast('جهازك ما يدعم الموقع');navigator.geolocation.getCurrentPosition(function(p){set(p.coords.latitude,p.coords.longitude);mp.center(lat,lng,16)},function(){toast('ما سمحت بالموقع')},{timeout:10000,enableHighAccuracy:true})};
+  var sv=el('button','btn','حفظ الموقع');sv.type='button';sv.onclick=async function(){if(!lat)return toast('حدد الموقع أول');busy(sv,true);try{await api('/rest/v1/stores?user_id=eq.'+S.id,{method:'PATCH',json:{lat:lat,lng:lng}});ST.lat=lat;ST.lng=lng;busy(sv,false);toast('انحفظ الموقع ✓')}catch(x){busy(sv,false);toast(errMsg(x))}};r.appendChild(g);r.appendChild(sv);c.appendChild(r)}
+
+/* --- الدفع الإلكتروني (مُيسّر) --- */
+function paySheet(amount,plan,months){var desc=plan?('اشتراك '+PLAN_NAME[plan]+' '+(months===1?'شهر':months===12?'سنة':months+' شهور')):'شحن رصيد Vico';
+  sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'الدفع',close);var sm=el('div','sum');sm.appendChild(el('span','',desc));sm.appendChild(el('b','',amount+' ر.س'));w.appendChild(sm);
+    if(plan&&+ST.balance>0)w.appendChild(el('p','ms','رصيدك '+(+(+ST.balance).toFixed(2))+' ر.س محسوب، تدفع الباقي بس.'));
+    var m=el('div');var box=el('div','mysr-form');w.appendChild(box);w.appendChild(m);
+    w.appendChild(el('p','ms','الدفع آمن عن طريق مُيسّر، وVico ما تشوف بيانات بطاقتك.'));sh.appendChild(w);
+    if(window.__mockPay)return window.__mockPay(box,amount,async function(){await rpc('pay_demo',{p_amount:amount,p_plan:plan||null,p_months:months||null});close();await reload();render(true);toast(plan?'تم الدفع والاشتراك ✓':'تم الدفع، انضاف الرصيد ✓')},m);
+    if(!SET.pay_pk){m.appendChild(el('div','err','الدفع بالبطاقة مو جاهز للحين، استخدم التحويل البنكي'));return}
+    loadMoyasar().then(function(){window.Moyasar.init({element:box,amount:Math.round(amount*100),currency:'SAR',description:desc+' — '+(ST.name||''),publishable_api_key:SET.pay_pk,
+      callback_url:location.origin+location.pathname+'?pay=1',methods:['creditcard','applepay','stcpay'],supported_networks:['mada','visa','mastercard'],language:'ar',
+      apple_pay:{country:'SA',label:'Vico',validate_merchant_url:'https://api.moyasar.com/v1/applepay/initiate'},
+      metadata:{user_id:S.id,plan:plan||'',months:months?String(months):''},
+      on_completed:function(p){try{sessionStorage.setItem('ulumPay',JSON.stringify({id:p.id,plan:plan||''}))}catch(e){}}})}).catch(function(){m.appendChild(el('div','err','ما قدرنا نفتح صفحة الدفع، تأكد من الإنترنت'))})})}
+function loadMoyasar(){if(window.Moyasar)return Promise.resolve();return new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.moyasar.com/mpf/1.15.0/moyasar.css';document.head.appendChild(l);
+  var sc=document.createElement('script');sc.src='https://cdn.moyasar.com/mpf/1.15.0/moyasar.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function payReturn(){var q=new URLSearchParams(location.search);if(q.get('pay')!=='1')return;history.replaceState(null,'',location.pathname);var id=q.get('id'),stt=q.get('status');
+  if(stt!=='paid'||!id)return toast(q.get('message')||'الدفع ما تم');toast('جاري تأكيد الدفع...');
+  for(var i=0;i<3;i++){try{if(S&&S.exp&&S.exp<Date.now()+6e4)await refresh();var r=await fetch(SB_URL+'/functions/v1/pay-verify',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+S.t,'Content-Type':'application/json'},body:JSON.stringify({id:id})});var j=await r.json().catch(function(){return{}});
+    if(r.ok){await reload();render(true);toast(j.credited?'انضاف المبلغ لرصيدك. '+(j.message||''):'تم الدفع ✓');return}if(r.status<500)return toast(j.message||'ما قدرنا نأكد الدفع، راسل الإدارة')}catch(e){}await new Promise(function(z){setTimeout(z,1500)})}
+  toast('ما قدرنا نأكد الدفع للحين. لا تدفع مرة ثانية، راسل الإدارة برقم العملية: '+id)}
+
+/* --- شاشة المسح --- */
+function openScan(){var cam=null;sheet(function(sh,close){var w=el('div','hsheet pad scanw');sheetHead(w,'مسح كود العميل',close);sh.appendChild(w);var body=el('div');w.appendChild(body);
+  function step1(){body.replaceChildren();var vw=el('div','camv');var v=el('video');v.muted=true;v.setAttribute('playsinline','');vw.appendChild(v);vw.appendChild(el('i','camf'));var msg=el('p','ms ctr','وجّه الكاميرا على كود العميل');
+    var cb=el('button','btn fl','تشغيل الكاميرا');cb.type='button';cb.onclick=function(){cb.hidden=true;vw.hidden=false;msg.textContent='وجّه الكاميرا على كود العميل';cam=qrScanner(v,function(code){cam=null;if(navigator.vibrate)navigator.vibrate(60);lookup(code)},function(e){vw.hidden=true;cb.hidden=false;msg.textContent=e})};vw.hidden=true;body.appendChild(vw);body.appendChild(cb);body.appendChild(msg);
+    body.appendChild(el('div','orl','أو اكتب رقم العضوية (أو استخدم جهاز القارئ)'));var i=el('input','inp codein');i.inputMode='numeric';i.dir='ltr';i.maxLength=14;i.placeholder='25 5387 4569';i.setAttribute('aria-label','رقم العضوية');i.autocomplete='off';body.appendChild(i);
+    var m=el('div');body.appendChild(m);var go=el('button','btn ln fl','التالي');go.type='button';go.style.marginTop='8px';function sub(){var c=i.value.replace(/\D/g,'');if(c.length!==10)return m.replaceChildren(el('div','err','رقم العضوية 10 أرقام'));lookup(c)}go.onclick=sub;i.onkeydown=function(e){if(e.key==='Enter')sub()};body.appendChild(go);setTimeout(function(){i.focus()},80)}
+  async function lookup(code){if(cam){cam.stop();cam=null}body.replaceChildren(el('div','loading','...'));try{var r=await rpc('scan_lookup',{p_code:code});if(r&&r.error)throw{message:r.error};step2(code,r)}catch(x){step1();body.insertBefore(el('div','err',errMsg(x)),body.firstChild)}}
+  function step2(code,r){body.replaceChildren();var hd=el('div','cust');hd.appendChild(el('span','tp '+trc(r.tier),r.tier));hd.appendChild(el('b','',r.name||'عميل'));hd.appendChild(el('small','',(r.visits?'زار محلك '+(r.visits===1?'مرة وحدة':r.visits===2?'مرتين':r.visits+' مرات'):'أول زيارة له')+(r.today?' · اليوم '+r.today:'')));body.appendChild(hd);
+    var use={v:false,s:false,w:false,p:null,r:null};
+    if(r.visit_reward){var a=el('label','perk rw');var c1=el('input');c1.type='checkbox';c1.onchange=function(){use.v=c1.checked;calc()};a.appendChild(c1);a.appendChild(el('span','','عنده مكافأة: '+(r.visits_reward||'مكافأة الزيارات')+' — استخدمها الحين'));body.appendChild(a)}
+    if(r.spend_reward>0){var b=el('label','perk rw');var c2=el('input');c2.type='checkbox';c2.onchange=function(){use.s=c2.checked;calc()};b.appendChild(c2);b.appendChild(el('span','','عنده خصم '+r.spend_reward+'% — استخدمه الحين'));body.appendChild(b)}
+    if(r.welcome){var wl=el('label','perk rw');var c3=el('input');c3.type='checkbox';c3.checked=true;use.w=true;c3.onchange=function(){use.w=c3.checked;calc()};wl.appendChild(c3);wl.appendChild(el('span','','أول زيارة: هدية '+(+r.welcome_sar)+' ر.س'+(+r.welcome_min?' (على '+(+r.welcome_min)+' ر.س وفوق)':'')));body.appendChild(wl)}
+    if(r.prizes&&r.prizes.length){body.appendChild(el('div','przh','جوايز العميل عندك'));r.prizes.forEach(function(z){var lb=el('label','perk rw prz');var c4=el('input');c4.type='checkbox';c4.onchange=function(){Array.prototype.forEach.call(body.querySelectorAll('.prz input'),function(k){if(k!==c4)k.checked=false});use.p=c4.checked?z:null;calc()};lb.appendChild(c4);
+      lb.appendChild(el('span','',(z.kind==='gift'?'هدية عضوية '+z.tier+': ':'جايزة تحدي الشهر: ')+z.title+(+z.cap&&+z.pct?' (بحد '+(+z.cap)+' ر.س)':'')));body.appendChild(lb)})}
+    if(r.p_on){var pbx=el('div','pscan');pbx.appendChild(el('b','','نقاط العميل عندك: '+ar((+r.spts||0).toLocaleString('en-US'))));var cn=(r.rw_items||[]).map(function(z,k){return{z:z,k:k}}).filter(function(o){return(+r.spts||0)>=rwCost(o.z)});cn.forEach(function(o){var lb=el('label','perk rw rdm');var c5=el('input');c5.type='checkbox';c5.onchange=function(){Array.prototype.forEach.call(body.querySelectorAll('.rdm input'),function(k){if(k!==c5)k.checked=false});use.r=c5.checked?o.k:null;calc()};lb.appendChild(c5);lb.appendChild(el('span','','يصرف '+ar(rwCost(o.z))+' نقطة: '+o.z.n+' مجانًا'+(o.z.o?' (عرض)':'')+' · يرجع لرصيدك '+ar(rwCost(o.z)/100)+' ر.س'));pbx.appendChild(lb)});if(!cn.length&&(r.rw_items||[]).length)pbx.appendChild(el('small','','أقرب مكافأة: '+r.rw_items.slice().sort(function(a,b){return a.p-b.p})[0].n));body.appendChild(pbx)}
+    if(r.ch_on)body.appendChild(el('p','ms','تحدي الشهر: '+(r.ch_kind==='spend'?ar(+(+r.ch_prog).toFixed(0))+' من '+ar(+r.ch_target)+' ر.س':r.ch_prog+' من '+r.ch_target+' زيارات')+' → '+r.ch_prize));
+    if(r.visits_on){var st=el('div','stamps big');for(var k=0;k<r.visits_n;k++)st.appendChild(el('i',k<r.stamps?'f':'',k<r.stamps?'✓':''));body.appendChild(el('p','ms','الأختام: '+r.stamps+' من '+r.visits_n));body.appendChild(st)}
+    if(r.spend_on)body.appendChild(el('p','ms','مشترياته: '+ar(+r.spend)+' من '+ar(+r.spend_x)+' ر.س'));
+    var nob=r.bill_on===false;var a2wrap=el('div');if(!nob)body.appendChild(a2wrap);
+    a2wrap.appendChild(el('label','fld','مبلغ الفاتورة (قبل الخصم)'));var a2=el('input','inp amt');a2.type='number';a2.inputMode='decimal';a2.min=0;a2.max=5000;a2.step='0.01';a2.dir='ltr';a2.placeholder='0';a2.setAttribute('aria-label','مبلغ الفاتورة');a2wrap.appendChild(a2);if(nob)a2.value='0';
+    var sum=el('div','calc');body.appendChild(sum);
+    function calc(){var v=+a2.value||0,dt=0,ds=0,dw=0,why='';if(r.discount>0&&v>=+r.min_bill)dt=v*r.discount/100;if(use.s)ds=v*r.spend_reward/100;if(use.w&&v>=+r.welcome_min)dw=Math.min(+r.welcome_sar,v);var dp=0;if(use.p&&+use.p.pct>0){dp=v*use.p.pct/100;if(+use.p.cap&&dp>+use.p.cap)dp=+use.p.cap}
+      var d=Math.max(dt,ds,dw,dp);if(d===dp&&dp>0)why=use.p.kind==='gift'?'هدية العضوية':'جايزة التحدي';else if(d===dw&&dw>0)why='هدية أول زيارة';else if(d===ds&&ds>0)why='خصم '+r.spend_reward+'%';else if(dt>0)why='خصم عضوية '+r.tier+' '+r.discount+'%';
+      if(+r.cap_sar&&d>+r.cap_sar){d=+r.cap_sar;why+=' (السقف)'}if(r.budget_left!=null&&d>+r.budget_left){d=+r.budget_left;why+=' (باقي الميزانية)'}d=Math.round(d*100)/100;
+      sum.replaceChildren();if(nob)return;if(!v){if(r.discount>0)sum.appendChild(el('small','','خصم عضويته '+r.discount+'%'+(+r.min_bill?' على فاتورة '+(+r.min_bill)+' ر.س وفوق':'')+(+r.cap_sar?' · بحد أقصى '+(+r.cap_sar)+' ر.س':'')));return}
+      var l1=el('div','crow');l1.appendChild(el('span','','الخصم'+(why?' ('+why+')':'')));l1.appendChild(el('b','',ar(d)+' ر.س'));sum.appendChild(l1);
+      var l2=el('div','crow big');l2.appendChild(el('span','','المطلوب من العميل'));l2.appendChild(el('b','',ar(Math.round((v-d)*100)/100)+' ر.س'));sum.appendChild(l2);if(r.p_on){var pd=Math.round((v-d)*100)/100,fe=Math.round(pd*r.p_rate)/100;sum.appendChild(el('small','',fe>+r.balance+vLim(r.p_rate)?'وصلت حد السالب، اشحن رصيدك ('+ar(fe)+' ر.س)':'العميل يكسب '+ar(Math.round(pd*r.p_rate*0.75))+' نقطة · ينخصم من رصيدك '+ar(fe)+' ر.س'+(fe>+r.balance?' · رصيدك بيصير بالسالب، عندك مهلة 7 أيام':'')))}}
+    a2.oninput=calc;calc();
+    var m=el('div');body.appendChild(m);var ok=el('button','btn fl',nob?'تسجيل الزيارة':'تسجيل');ok.type='button';ok.style.marginTop='10px';
+    ok.onclick=async function(){m.replaceChildren();var v=+a2.value;if(a2.value===''||!(v>=0&&v<=5000))return m.appendChild(el('div','err','اكتب المبلغ (من 0 إلى 5000)'));var uw=use.w&&v>=+r.welcome_min;busy(ok,true);
+      try{var x=await rpc('scan_record',{p_code:code,p_bill:v,p_use_visit:use.v,p_use_spend:use.s,p_use_welcome:uw,p_prize:use.p?use.p.key:null,p_redeem:use.r!=null?use.r:null});done(x)}catch(e){busy(ok,false);m.appendChild(el('div','err',errMsg(e)))}};body.appendChild(ok);
+    var bk=el('button','lnk','مسح عميل ثاني');bk.type='button';bk.onclick=step1;body.appendChild(bk);if(!nob)setTimeout(function(){a2.focus()},80)}
+  function done(x){body.replaceChildren();var d=el('div','doneb');d.appendChild(el('div','dic','✓'));d.appendChild(el('h3','','تم التسجيل'));
+    var t=el('div','calc');var r1=el('div','crow');r1.appendChild(el('span','','الفاتورة'));r1.appendChild(el('b','',ar(+x.bill)+' ر.س'));t.appendChild(r1);var r2=el('div','crow');r2.appendChild(el('span','','الخصم'));r2.appendChild(el('b','',ar(+x.disc_sar)+' ر.س'));t.appendChild(r2);var r3=el('div','crow big');r3.appendChild(el('span','','المطلوب من العميل'));r3.appendChild(el('b','',ar(+x.paid)+' ر.س'));t.appendChild(r3);if(+x.bill>0||+x.disc_sar>0)d.appendChild(t);
+    d.appendChild(el('p','','العميل كسب '+x.points+' نقطة'+(+x.visit_pts?' (منها '+x.visit_pts+' نقاط زيارة)':'')));
+    if(x.redeemed)d.appendChild(el('div','perk rw','سلّم العميل: '+x.redeemed+' مجانًا'));if(+x.p_pts)d.appendChild(el('p','','ونقاط الشريك: +'+x.p_pts+' (رصيده عندك '+ar((+x.spts).toLocaleString('en-US'))+') · انخصم من رصيدك '+ar(+x.p_fee)+' ر.س'));
+    if(x.got_visit)d.appendChild(el('div','perk rw','العميل اكتملت أختامه! مكافأته جاهزة للزيارة الجاية'));if(x.got_spend)d.appendChild(el('div','perk rw','العميل حصّل خصم '+x.got_spend+'% للزيارة الجاية'));if(x.got_prize)d.appendChild(el('div','perk rw','العميل فاز بتحدي الشهر: '+x.got_prize+' (يستخدمها خلال 7 أيام)'));if(x.note)d.appendChild(el('p','ms',x.note));body.appendChild(d);
+    var n=el('button','btn fl','مسح عميل ثاني');n.type='button';n.onclick=step1;body.appendChild(n);var c=el('button','btn ln fl','إغلاق');c.type='button';c.style.marginTop='8px';c.onclick=function(){close();loadLoy().then(function(){render(true)})};body.appendChild(c)}
+  step1()},function(){if(cam){cam.stop();cam=null}})}
+function trc(t){return{'عضو':'tr0','فضي':'tr1','ذهبي':'tr2','بلاتيني':'tr3','ألماسي':'tr4'}[t]||'tr0'}
+
+/* ================= العرض ================= */
+function render(keepY){var v=$('view'),y=window.scrollY;v.replaceChildren();
+  if(!S||!ST)authView(v);else if(!ST.approved)pendingView(v);else panel(v);
+  window.scrollTo(0,keepY?y:0)}
+function pendingView(v){var w=head(v,ST.off?'ما انعتمد طلبك':'طلبك تحت المراجعة');var c=card();
+  if(ST.off)c.appendChild(el('p','','للأسف ما انعتمد طلب "'+ST.name+'". السبب موجود في الرسائل تحت، وتقدر تراسل الإدارة لو عندك استفسار.'));
+  else{c.appendChild(el('p','','وصل طلب تسجيل "'+ST.name+'" للإدارة. بنراجع البيانات ونبلغك هنا أول ما ينعتمد.'));c.appendChild(el('p','ms','عادة خلال 24 ساعة.'))}
+  var rb=el('button','btn ln fl','تحديث');rb.type='button';rb.onclick=start;c.appendChild(rb);w.appendChild(c);
+  w.appendChild(el('div','h3','راسل الإدارة'));chatBox(w);
+  var lo=el('button','lnk','تسجيل خروج');lo.type='button';lo.onclick=doLogout;w.appendChild(lo)}
+function doLogout(){clearInterval(POLL);logoutS();ST=null;LOYP=undefined;LSCANS=null;AUTH='login';render()}
+function wallet(w){var wr=el('div','mwal');w.appendChild(wr);w=wr;var wl=el('div','wallet'),l=el('div');l.appendChild(el('small','','رصيدك'));var b=el('b','',ar(+(+ST.balance).toFixed(2)));b.appendChild(el('span','','ر.س'));l.appendChild(b);
+  if(ST.credits>0)l.appendChild(el('small','','+ '+ST.credits+' عروض من الباقة'));var pend=TOPUPS.filter(function(t){return t.status==='pending'}).length;if(pend)l.appendChild(el('small','',''+pend+' شحن بانتظار تأكيد الإدارة'));wl.appendChild(l);
+  var sb=el('button','btn lt','شحن الرصيد');sb.type='button';sb.onclick=openTopup;wl.appendChild(sb);w.appendChild(wl)}
+function panel(v){var w=el('div','pad mhead');v.appendChild(w);
+  var hc=el('div','mcardh');hc.appendChild(pic('mlogo',ST.logo,ST.type));var tx=el('div','mtx');var nm=el('div','mnm');nm.appendChild(el('span','',ST.name));
+  if(ST.verified){var vb=el('span','vchk');vb.setAttribute('aria-label','موثّق');vb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1E6FD9"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';nm.appendChild(vb)}tx.appendChild(nm);
+  tx.appendChild(el('div','msub',ST.type+' · '+(ST.all_hoods?'كل الأحياء':(ST.hoods||[]).join('، '))));
+  var rt=LOYP&&+LOYP.p_rate||0,pl=el('button','mplan pro');pl.type='button';pl.textContent=rt?('مستوى '+vTier(rt)+' · نسبتك '+rt+'%'):'حدّد نسبتك من برنامج الولاء';pl.onclick=function(){TAB='loy';render()};tx.appendChild(pl);hc.appendChild(tx);
+  var gb=el('button','mgear');gb.type='button';gb.setAttribute('aria-label','الإعدادات');gb.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#333" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg>';
+  gb.onclick=function(){sheet(function(sh,close){var x=el('div','hsheet pad');sheetHead(x,'الإعدادات',close);[['متجري (الشعار والبيانات)',function(){close();TAB='shop';render()}],['الشروط',function(){close();TAB='terms';render()}]].forEach(function(z){var b=el('button','btn ln fl',z[0]);b.type='button';b.style.marginTop='8px';b.onclick=z[1];x.appendChild(b)});
+    var lo=el('button','btn fl','تسجيل الخروج');lo.type='button';lo.style.marginTop='16px';lo.style.background='#5E4B8B';lo.style.borderColor='#5E4B8B';lo.onclick=function(){close();doLogout()};x.appendChild(lo);sh.appendChild(x)})};hc.appendChild(gb);w.appendChild(hc);
+  if(ST.off){w.appendChild(el('div','err','متجرك موقوف حاليًا. راسل الإدارة لمعرفة السبب.'))}
+  wallet(w);
+  if(LOYP===undefined)loadLoy().then(function(){if(ST&&ST.approved)render(true)});else scanBtn(w);
+  if(['shop','chat','price','terms'].indexOf(TAB)>-1){ATAB=TAB;TAB='acct'}else if(TAB==='prod')TAB='home';else if(TAB==='stats'||TAB==='plan')TAB='main';if(TAB==='acct'&&ATAB==='chat')markRead();
+  var tb=el('div','mtabs');tb.setAttribute('role','tablist');[['main','الرئيسية'],['ord','الطلبات'],['home','عروضي ومنتجاتي'],['loy','برنامج الولاء'],['acct','حسابي']].forEach(function(x){var b=el('button',TAB===x[0]?'on':'',x[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',TAB===x[0]);
+    if(x[0]==='acct'&&unread()&&!(TAB==='acct'&&ATAB==='chat'))b.appendChild(el('i','',String(unread())));if(x[0]==='ord'&&newOrds())b.appendChild(el('i','',String(newOrds())));b.onclick=function(){TAB=x[0];render()};tb.appendChild(b)});w.appendChild(tb);
+  ({main:tMain,ord:tOrd,home:tOP,loy:tLoy,acct:tAcct})[TAB](w);
+  setTimeout(function(){var on=tb.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})},0)}
+var STATUS={pending:['wt','بانتظار الموافقة'],live:['ok','منشور'],rejected:['no','مرفوض'],stopped:['no','متوقف']};
+function leftTxt(end){var ms=end-Date.now(),d=Math.floor(ms/D),h=Math.floor(ms%D/H);if(ms<=0)return'انتهى';if(d>=2)return'باقي '+d+' أيام';if(d===1)return'باقي يوم';return'باقي '+Math.max(1,h)+' ساعة'}
+function views(id){return EVENTS.filter(function(e){return e.offer_id===id}).length}
+function tOffers(w){
+  OFFERS.filter(function(o){return o.status==='live'&&o.end>Date.now()&&o.end-Date.now()<24*H}).forEach(function(o){var a=el('div','expire');a.appendChild(el('span','','عرض "'+o.product+'" '+leftTxt(o.end)));var b=el('button','btn sm','جدّده');b.type='button';b.onclick=function(){renew(o)};a.appendChild(b);w.appendChild(a)});
+  if(myPlan()==='free'){w.appendChild(lockCard('العروض','باقة التعريف تعرض معلومات محلك بس. اشترك في الأساسية أو الاحترافية وتقدر تنزّل عروض.'))}
+  else if(QUOTA.n<999){var qd=el('div','quota');var ql=QUOTA.n-QUOTA.used;qd.appendChild(el('b','',ql>0?'باقي لك '+ql+' من '+QUOTA.n+' عروض مجانية':'خلصت عروضك المجانية لهالفترة'));qd.appendChild(el('small','',ql>0?'تتجدد كل '+QUOTA.days+(QUOTA.days>2&&QUOTA.days<11?' أيام':' يوم')+' مع باقة '+PLAN_NAME[myPlan()]:(QUOTA.next?'تتجدد '+new Date(QUOTA.next).toLocaleDateString('ar-SA-u-nu-latn')+'، أو نزّل عرض إضافي بالقطعة من رصيدك':'')));var br=el('div','bar');var bi=el('i');bi.style.width=(QUOTA.n?Math.min(100,QUOTA.used/QUOTA.n*100):0)+'%';br.appendChild(bi);qd.appendChild(br);w.appendChild(qd);
+  var ad=el('button','btn fl','+ عرض جديد');ad.type='button';ad.style.marginTop='12px';ad.disabled=!!ST.off;ad.onclick=function(){newOffer()};w.appendChild(ad)}
+  var live=OFFERS.filter(function(o){return o.status==='pending'||(o.status==='live'&&o.end>Date.now())}).length;w.appendChild(el('p','ms','العروض الشغالة والمنتظرة: '+live+' من '+(ST.max_offers||10)));
+  w.appendChild(el('div','h3','عروضي'));
+  var list=OFFERS.filter(function(o){return o.status!=='live'||o.end>Date.now()-7*D});
+  if(!list.length)w.appendChild(el('div','dempty','ما عندك عروض. اضغط "+ عرض جديد" وابدأ.'));
+  var pl=el('div','plist');list.forEach(function(o){var expired=o.status==='live'&&o.end<=Date.now();var st=expired?['no','انتهى']:(STATUS[o.status]||['wt',o.status]);
+    var r=el('div','prow orow');r.appendChild(pic('pe',o.img,ST.type));var n=el('span','pn',o.product);var os=el('span','ostat');os.appendChild(el('span','tag '+st[0],st[1]));if(o.status==='live'&&!expired)os.appendChild(el('small','unit',leftTxt(o.end)+' · '+views(o.id)+' مشاهدة'));n.appendChild(os);
+    if(o.reason&&o.status!=='live')n.appendChild(el('small','unit','السبب: '+o.reason));r.appendChild(n);
+    var pp=el('span','opr');pp.appendChild(el('b','',money(o.p)));if(o.w)pp.appendChild(el('s','',money(o.w)));n.insertBefore(pp,os);
+    var acts=el('div','oacts');
+    if(o.status==='pending'){var cb=el('button','oab red','إلغاء العرض');cb.type='button';cb.onclick=function(){confirmSheet('إلغاء العرض','بنلغي عرض "'+o.product+'" ويرجع مبلغه لرصيدك.','ألغِ العرض',async function(){await rpc('cancel_offer',{p_id:o.id});toast('انلغى ورجع المبلغ')})};acts.appendChild(cb)}
+    if(o.status==='live'&&!expired){var rb=el('button','oab','تجديد');rb.type='button';rb.onclick=function(){renew(o)};acts.appendChild(rb);
+      var sb=el('button','oab red','إيقاف');sb.type='button';sb.onclick=function(){confirmSheet('إيقاف العرض','إذا وقفت العرض يختفي من التطبيق على طول، وحسب الشروط ما يرجع مبلغه.','أوقف العرض',async function(){await rpc('cancel_offer',{p_id:o.id});toast('انوقف العرض')})};acts.appendChild(sb)}
+    if(acts.children.length)n.appendChild(acts);pl.appendChild(r)});if(list.length)w.appendChild(pl);
+  if(LEDGER.length){w.appendChild(el('div','h3','حركة الرصيد'));var hl=el('div','plist ledger');LEDGER.forEach(function(x){var r=el('div','prow');var n=el('span','pn',x.note||'—');n.appendChild(el('small','unit',when(x.created_at)));r.appendChild(n);
+    var a=+x.amount,c=+x.credits;var t=(a?((a>0?'+':'')+(+a.toFixed(2))+' ر.س'):'')+(c?((a?' · ':'')+(c>0?'+':'')+c+' عرض'):'');r.appendChild(el('span','pp '+((a||c)>0?'pos':'neg'),t||'—'));hl.appendChild(r)});w.appendChild(hl)}}
+function confirmSheet(title,text,btn,fn){sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,title,close);w.appendChild(el('p','',text));var m=el('div');w.appendChild(m);
+  var b=el('button','btn fl',btn);b.type='button';b.style.background='#A32020';b.onclick=async function(){busy(b,true);try{await fn();close();await reload();render(true)}catch(x){busy(b,false);m.replaceChildren(el('div','err',errMsg(x)))}};w.appendChild(b);
+  var c=el('button','btn ln fl','تراجع');c.type='button';c.style.marginTop='6px';c.onclick=close;w.appendChild(c);sh.appendChild(w)})}
+function priceOf(d){return d<=3?+SET.price3:+SET.price7}
+var QUOTA={plan:'free',n:0,used:0};var ATAB='shop',GROW=null;try{var _iv=/[?&]inv=([\w-]+)/.exec(location.search);if(_iv)localStorage.setItem('vicoInv',_iv[1])}catch(e){}
+
+
+/* ---------- الطلبات ---------- */
+var MORD=null,MOSET=null,MOSEEN={},MOT=null,OSTM={new:'جديد',preparing:'يتجهز',ready:'جاهز',done:'تم التسليم',rejected:'مرفوض',cancelled:'ألغاه العميل'};
+function newOrds(){return (MORD||[]).filter(function(o){return o.status==='new'}).length}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();setTimeout(function(){o.frequency.value=1175},150);setTimeout(function(){o.stop();a.close()},320)}catch(e){}}
+async function loadMOrd(first){if(!S||!ST)return;try{var r=await rpc('m_orders',{});var fresh=r.orders.filter(function(o){return o.status==='new'&&!MOSEEN[o.id]});var ch=JSON.stringify(r.orders.map(function(o){return o.id+o.status+(o.arrived?1:0)}))!==JSON.stringify((MORD||[]).map(function(o){return o.id+o.status+(o.arrived?1:0)}));
+  r.orders.forEach(function(o){MOSEEN[o.id]=1});MORD=r.orders;MOSET=r.settings;if(fresh.length&&!first){beep();if(navigator.vibrate)navigator.vibrate([120,60,120]);toast('طلب جديد #'+fresh[0].no)}
+  if(ch||first){var a=document.activeElement;if(!(a&&a.tagName==='INPUT'))render(true)}}catch(e){}clearTimeout(MOT);MOT=setTimeout(loadMOrd,12000)}
+function tOrd(w){if(!MOSET){w.appendChild(el('div','loading','...'));loadMOrd(true);return}
+  if(!MOSET.on){var c=el('div','oint');c.appendChild(el('b','','استقبل طلبات من عملاء الحي'));['العميل يطلب من منتجاتك ويكتب وصف طلبه','يجيك إشعار برقم الطلب وتجهّزه','العميل يستلم من المحل أو تطلع له السيارة','الدفع عند الاستلام، أو أونلاين ويروح لحسابك البنكي مباشرة'].forEach(function(t,i){var p=el('p');p.appendChild(el('i','',ar(i+1)));p.appendChild(document.createTextNode(t));c.appendChild(p)});var b=el('button','btn fl','فعّل استقبال الطلبات');b.type='button';b.onclick=ordSettings;c.appendChild(b);c.appendChild(el('small','','اختياري. تقدر توقفه أي وقت.'));w.appendChild(c);return}
+  var top=el('div','ordtop');var ps=el('button','opause'+(MOSET.pause?' off':''));ps.type='button';ps.textContent=MOSET.pause?'● موقف مؤقتًا · شغّل':'● تستقبل طلبات · وقّف مؤقتًا';ps.onclick=async function(){try{await rpc('m_order_settings',Object.assign(osArgs(MOSET),{p_pause:!MOSET.pause}));MOSET.pause=!MOSET.pause;render(true)}catch(e){toast(errMsg(e))}};top.appendChild(ps);var gs=el('button','btn sm ln','الإعدادات');gs.type='button';gs.onclick=ordSettings;top.appendChild(gs);w.appendChild(top);
+  var G=[['new','طلبات جديدة'],['preparing','يتجهز'],['ready','جاهزة للاستلام']],any=false;
+  G.forEach(function(g){var L=MORD.filter(function(o){return o.status===g[0]});if(!L.length)return;any=true;w.appendChild(el('div','h3 opsep',g[1]+' ('+ar(L.length)+')'));L.forEach(function(o){w.appendChild(ordCard(o))})});
+  if(!any)w.appendChild(el('div','dempty','ما فيه طلبات شغالة الحين. أول ما يجيك طلب يطلع هنا مع صوت تنبيه.'));
+  var D=MORD.filter(function(o){return['done','rejected','cancelled'].indexOf(o.status)>-1});if(D.length){var tot=D.filter(function(o){return o.status==='done'}).reduce(function(a,o){return a+o.total},0);w.appendChild(el('div','h3 opsep','المكتملة ('+ar(D.length)+') · '+money(tot)));D.slice(0,15).forEach(function(o){w.appendChild(ordCard(o,true))})}}
+function osArgs(x){return{p_on:x.on,p_pickup:x.pickup,p_car:x.car,p_prep:x.prep,p_pay:x.pay,p_pause:x.pause,p_sched:x.sched}}
+function ordCard(o,small){var c=el('div','ordcard '+o.status+(small?' sm':''));var h=el('div','och');h.appendChild(el('b','','#'+o.no));h.appendChild(el('span','',o.cust_name+' · '+new Date(o.created_at).toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'})));h.appendChild(el('em','ost '+o.status,OSTM[o.status]));c.appendChild(h);if(o.fav)c.appendChild(el('span','ofav','⏰ طلبه المعتاد'));
+  if(!small){var ul=el('div','oit');o.items.forEach(function(x){var r=el('div');r.appendChild(el('b','',ar(x.qty)+'× '+x.name));if(x.note)r.appendChild(el('small','','« '+x.note+' »'));ul.appendChild(r)});c.appendChild(ul);
+    var m=el('div','ometa');m.appendChild(el('span',o.method==='car'?'car':'',o.method==='car'?'سيارة: '+[o.car.plate,o.car.color,o.car.model].filter(Boolean).join(' · '):'استلام من المحل'));if(o.arrived)m.appendChild(el('span','arr','العميل وصل'));m.appendChild(el('span',o.paid?'paid':'',o.paid?'مدفوع '+money(o.total):'يدفع عند الاستلام '+money(o.total)));c.appendChild(m)}
+  else c.appendChild(el('small','ms',o.items.map(function(x){return ar(x.qty)+'× '+x.name}).join('، ')+' · '+money(o.total)));
+  var act=el('div','oact');function btn(t,cls,st,ask){var b=el('button','btn sm '+cls,t);b.type='button';b.onclick=async function(){var reason='';if(ask){reason=prompt(ask,'نفد المنتج');if(reason===null)return}busy(b,true);try{await rpc('m_order_status',{p_id:o.id,p_status:st,p_reason:reason});await loadMOrd(true)}catch(e){busy(b,false);toast(errMsg(e))}};act.appendChild(b)}
+  if(o.status==='new'){btn('اقبل وابدأ التجهيز','','preparing');btn('رفض','ln','rejected','وش السبب؟ (يوصل للعميل)')}
+  if(o.status==='preparing')btn('جاهز ✓','','ready');
+  if(o.status==='ready')btn('تم التسليم','','done');
+  if(o.status==='done'&&LOYP&&!o.pts){var pb=el('button','btn sm ln','سجّل نقاطه');pb.type='button';pb.onclick=function(){openScan();setTimeout(function(){var i=document.querySelector('.codein');if(i){i.value=o.cust_code;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}},250)};act.appendChild(pb)}
+  if(act.children.length)c.appendChild(act);return c}
+function ordSettings(){var x=Object.assign({on:false,pickup:true,car:true,prep:10,pay:false,pause:false,sched:true},MOSET||{});sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'إعدادات الطلبات',close);
+  function tg(k,t,sub){var l=el('label','grwt');var cb=el('input');cb.type='checkbox';cb.checked=!!x[k];cb.onchange=function(){x[k]=cb.checked};l.appendChild(cb);var s=el('span');s.appendChild(el('b','',t));if(sub)s.appendChild(el('small','',sub));l.appendChild(s);w.appendChild(l)}
+  tg('on','أستقبل طلبات','يطلع زر «اطلب» على منتجاتك في صفحة محلك.');tg('pickup','استلام من المحل');tg('car','أوصله لسيارة العميل','العميل يكتب لوحة سيارته ولونها ونوعها، ويبلغك لما يوصل.');
+  w.appendChild(el('div','fld','وقت التجهيز التقريبي'));var pc=el('div','chips adch');[5,10,15,20,30].forEach(function(n){var b=el('button',x.prep===n?'on':'',ar(n)+' دقيقة');b.type='button';b.onclick=function(){x.prep=n;Array.prototype.forEach.call(pc.children,function(q){q.classList.toggle('on',q===b)})};pc.appendChild(b)});w.appendChild(pc);
+  tg('sched','الطلب المعتاد (تذكير يومي)','العميل يحفظ طلبه اليومي، ويجيه تنبيه «نجهز قهوتك؟» بوقته ويأكد بضغطة. يجيك طلب ثابت كل يوم.');
+  tg('pay','الدفع أونلاين (مدى · Apple Pay)','المبلغ ينزل في حسابك البنكي مباشرة عن طريق بوابة دفع مرخّصة، وVico ما تمسك فلوسك. يحتاج سجل تجاري وحساب بنكي. (تجريبي)');
+  var m=el('div');w.appendChild(m);var b=el('button','btn fl','حفظ');b.type='button';b.onclick=async function(){if(x.on&&!x.pickup&&!x.car)return m.replaceChildren(el('div','err','اختر طريقة استلام وحدة على الأقل'));busy(b,true);try{await rpc('m_order_settings',osArgs(x));MOSET=x;close();TAB='ord';render(true);toast('انحفظت ✓')}catch(e){busy(b,false);m.replaceChildren(el('div','err',errMsg(e)))}};w.appendChild(b);sh.appendChild(w)})}
+
+/* ---------- التبويبات الأربعة ---------- */
+function tOP(w){tOffers(w);w.appendChild(el('div','h3 opsep','منتجاتي'));tProds(w)}
+function tAcct(w){var ch=el('div','chips accch');[['shop','متجري'],['chat','راسل الإدارة'],['price','نسبتي'],['terms','الشروط']].forEach(function(z){var b=el('button',ATAB===z[0]?'on':'',z[1]);b.type='button';if(z[0]==='chat'&&unread()&&ATAB!=='chat')b.appendChild(el('i','',String(unread())));b.onclick=function(){ATAB=z[0];render()};ch.appendChild(b)});w.appendChild(ch);
+  ({shop:tShop,chat:tChat,price:tPrice,terms:tTerms})[ATAB](w)}
+function tMain(w){tGrow(w);w.appendChild(el('div','h3 opsep','إحصائياتي'));tStats(w)}
+/* ---------- النمو: الرصيد الإعلاني والإعلانات والدعوات ---------- */
+var AD_T={banner:'بنر الرئيسية',top:'تصدّر القطاع',feat:'عرض مميز',push:'تنبيه'},AD_S={hood:'حيّك',near:'حيّك واللي حوله',area:'منطقتك',city:'الرياض كاملة'};
+function tGrow(w){if(!GROW){w.appendChild(el('div','loading','...'));rpc('m_growth',{p_inv:(function(){try{return localStorage.getItem('vicoInv')||''}catch(e){return''}})()}).then(function(g){GROW=g;render(true)}).catch(function(e){toast(errMsg(e))});return}var g=GROW;
+  var c=el('div','grw');var h=el('div','grwh');var t=el('div');t.appendChild(el('small','','رصيدك الإعلاني'));t.appendChild(el('b','',ar(g.ad_credit)+' ر.س'));h.appendChild(t);var ab=el('button','btn sm','أعلن الحين');ab.type='button';ab.onclick=adSheet;h.appendChild(ab);c.appendChild(h);
+  c.appendChild(el('p','grwm','ينصرف على الإعلانات داخل Vico بس، وما ينسحب كاش. ينتهي بعد 90 يوم.'));w.appendChild(c);
+  var r=el('div','grow2');
+  function gb(icon,title,sub,fn){var b=el('button','grwc');b.type='button';var i=el('i');i.innerHTML=uic(icon,20,'#7C67B0');b.appendChild(i);var x=el('div');x.appendChild(el('b','',title));x.appendChild(el('small','',sub));b.appendChild(x);b.onclick=fn;r.appendChild(b)}
+  gb('user','عملاء جابهم محلك',ar(g.via_qr)+' عميل · '+ar(g.qr_reward)+' ر.س لكل عميل',function(){qrSheet(g)});
+  gb('store','ادعُ تاجر',ar(g.invited)+' تاجر · '+ar(g.inv_reward)+' ر.س لكل تاجر',function(){var url=location.origin+location.pathname+'?signup=1&inv='+ST.user_id;if(navigator.share)navigator.share({title:'Vico',text:'سجّل محلك في Vico وخذ عملاء جدد من الحي:',url:url}).catch(function(){});else{try{navigator.clipboard.writeText(url);toast('انسخ الرابط ✓')}catch(e){toast(url)}}});
+  w.appendChild(r);
+  var wl=el('label','grwt');var cb=el('input');cb.type='checkbox';cb.checked=g.accept_welcome!==false;wl.appendChild(cb);var wt=el('span');wt.appendChild(el('b','','أقبل نقاط الترحيب'));wt.appendChild(el('small','','العميل الجديد يصرف نقاط ترحيبه عندك، وأنت تكسب عميل جديد. الخصم عليك مثل عروض النقاط.'));wl.appendChild(wt);
+  cb.onchange=async function(){try{await rpc('set_accept_welcome',{p_on:cb.checked});GROW.accept_welcome=cb.checked;toast(cb.checked?'تقبل نقاط الترحيب ✓':'وقفت قبول نقاط الترحيب')}catch(e){cb.checked=!cb.checked;toast(errMsg(e))}};w.appendChild(wl);
+  if(g.ads&&g.ads.length){w.appendChild(el('div','h3 opsep','إعلاناتك الشغالة'));g.ads.forEach(function(a){var x=el('div','grwad');x.appendChild(el('b','',AD_T[a.type]+' · '+AD_S[a.scope]));x.appendChild(el('small','','لين '+new Date(a.end_at).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'})+' · تقريبًا '+ar(a.reach)+' عميل'));w.appendChild(x)})}}
+function qrSheet(g){sheet(function(sh,close){var x=el('div','hsheet pad');sheetHead(x,'عملاء جابهم محلك',close);x.appendChild(el('p','ms','اطبع هالكود عند الكاشير. كل عميل جديد يسجّل منه ويشتري أول مرة، ياخذ محلك '+ar(g.qr_reward)+' ر.س رصيد إعلاني (لين '+ar(g.qr_cap)+' ر.س بالشهر).'));
+  var url=location.origin+location.pathname.replace('merchant.html','app.html')+'?s='+ST.user_id;var q=el('div','qrbox');x.appendChild(q);try{q.innerHTML=qrSvg(url,220)}catch(e){q.appendChild(el('div','ms',url))}
+  var st=el('div','refst');[[g.via_qr,'عميل جديد'],[g.qr_month,'هالشهر'],[g.qr_earned,'ر.س كسبتها']].forEach(function(z){var d=el('div');d.appendChild(el('b','',ar(z[0])));d.appendChild(el('small','',z[1]));st.appendChild(d)});x.appendChild(st);sh.appendChild(x)})}
+function adSheet(){var T='banner',SC='hood',PAY='credit';sheet(function(sh,close){var x=el('div','hsheet pad');sheetHead(x,'أعلن في Vico',close);
+  function chips(label,map,get,set){x.appendChild(el('div','fld',label));var c=el('div','chips adch');Object.keys(map).forEach(function(k){var b=el('button',get()===k?'on':'',map[k]);b.type='button';b.onclick=function(){set(k);Array.prototype.forEach.call(c.children,function(z){z.classList.toggle('on',z===b)});quote()};c.appendChild(b)});x.appendChild(c)}
+  chips('نوع الإعلان',AD_T,function(){return T},function(v){T=v});chips('وين يوصل',AD_S,function(){return SC},function(v){SC=v});
+  var qb=el('div','adq');x.appendChild(qb);chips('تدفع من',{credit:'الرصيد الإعلاني',balance:'رصيدي'},function(){return PAY},function(v){PAY=v});
+  var m=el('div');x.appendChild(m);var b=el('button','btn fl','ادفع وأطلق الإعلان');b.type='button';x.appendChild(b);
+  function quote(){qb.replaceChildren(el('small','','يحسب السعر...'));rpc('ad_quote',{p_type:T,p_scope:SC}).then(function(q){qb.replaceChildren();var a=el('b','',ar(q.price)+' ر.س');qb.appendChild(a);if(q.disc)qb.appendChild(el('s','',ar(q.full)));qb.appendChild(el('small','',q.dur+' · يوصل تقريبًا '+ar(q.reach)+' عميل'))}).catch(function(e){qb.replaceChildren(el('div','err',errMsg(e)))})}
+  b.onclick=async function(){m.replaceChildren();busy(b,true);try{await rpc('ad_buy',{p_type:T,p_scope:SC,p_pay:PAY});GROW=null;await reload();close();render(true);toast('انطلق إعلانك ✓')}catch(e){busy(b,false);m.appendChild(el('div','err',errMsg(e)))}};
+  quote();sh.appendChild(x)})}
+
+function myPlan(){return 'pro'}/* ما فيه باقات: كل المزايا مفتوحة، والمستوى حسب النسبة */
+var PLAN_NAME={free:'تعريف',basic:'أساسية',pro:'احترافية'};
+function costLine(days){if(QUOTA.used<QUOTA.n)return 'مجاني من اشتراكك (باقي '+(QUOTA.n-QUOTA.used)+')';return ST.credits>0?'1 من الباقة (باقي '+ST.credits+')':priceOf(days)+' ر.س — رصيدك '+(+(+ST.balance).toFixed(2))+' ر.س'}
+function daysPicker(w,days,onchg){var pg=el('div','plans');pg.style.gridTemplateColumns='1fr 1fr';[3,7].forEach(function(d){var c=el('button','plan'+(d===days?' on':''));c.type='button';c.appendChild(el('b','',d+' أيام'));c.appendChild(el('small','',priceOf(d)+' ر.س'));
+  c.onclick=function(){Array.prototype.forEach.call(pg.children,function(k){k.classList.remove('on')});c.classList.add('on');onchg(d)};pg.appendChild(c)});w.appendChild(pg)}
+function newOffer(pre){if(ST.off)return toast('متجرك موقوف');
+  sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'عرض جديد',close);
+    var src=pre||null,img=pre&&pre.img||'',days=7;
+    if(PRODS.length){w.appendChild(el('label','fld','اختر من منتجاتك'));var ps=el('select','inp');var o0=el('option','','— منتج جديد (اكتبه تحت) —');o0.value='';ps.appendChild(o0);
+      PRODS.forEach(function(x,i){var o=el('option','',x.name+(x.sub?' ('+x.sub.slice(0,30)+')':'')+' — '+money(x.price));o.value=i;if(pre===x)o.selected=true;ps.appendChild(o)});w.appendChild(ps);
+      ps.onchange=function(){src=ps.value===''?null:PRODS[+ps.value];if(src){nm.value=src.name;sb.value=src.sub||'';var n=num(src.price);if(n!=null&&/^[\d.\s٠-٩]+(ر\.?س|ريال)?$/.test(String(src.price).trim()))wp.value=n;img=src.img||'';showImg()}}}
+    var nm=inp(w,'اسم المنتج',src?src.name:'',{max:120,ph:'مثال: حليب المراعي ٢ لتر'});var sb=inp(w,'تفاصيل (اختياري)',src?src.sub:'',{max:300,area:1,rows:2});
+    var g=el('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';var c1=el('div'),c2=el('div');g.appendChild(c1);g.appendChild(c2);w.appendChild(g);
+    var wp=inp(c1,'السعر المعتاد',src&&num(src.price)!=null?num(src.price):'',{mode:'decimal',dir:'ltr',ph:'22'});var op=inp(c2,'سعر العرض',' ',{mode:'decimal',dir:'ltr',ph:'18'});op.value='';
+    w.appendChild(el('label','fld','صورة العرض'));var pv=el('label','imgpick');var fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;var chk=el('div','imgchk');
+    function showImg(){pv.replaceChildren(fi);if(img){var im=el('img');im.src=img;im.alt='';pv.appendChild(im)}else pv.appendChild(el('span','','أضف صورة (خلفية بيضاء)'))}showImg();
+    fi.onchange=function(){var f=fi.files[0];if(!f)return;checkImg(f,async function(res){chk.className='imgchk '+(res.ok?'ok':'bad');chk.textContent=res.msg;if(!res.ok)return;pv.replaceChildren(fi,el('span','','جاري الرفع...'));try{img=await upload('images',f);chk.textContent='✓ انرفعت الصورة'}catch(x){chk.className='imgchk bad';chk.textContent=errMsg(x)}showImg()})};
+    w.appendChild(pv);w.appendChild(chk);
+    w.appendChild(el('label','fld','مدة العرض'));daysPicker(w,days,function(d){days=d;cs.textContent=costLine(days)});
+    var sm=el('div','sum');sm.appendChild(el('span','','التكلفة'));var cs=el('b','',costLine(days));sm.appendChild(cs);w.appendChild(sm);
+    var m=el('div');w.appendChild(m);
+    var go=el('button','btn fl','أرسل العرض للمراجعة');go.type='button';
+    go.onclick=async function(){m.replaceChildren();var p=num(op.value),wv=num(wp.value);if(!nm.value.trim())return m.appendChild(el('div','err','اكتب اسم المنتج'));if(wv==null||wv<=0)return m.appendChild(el('div','err','اكتب السعر المعتاد'));if(p==null||p<=0)return m.appendChild(el('div','err','اكتب سعر العرض'));if(p>=wv)return m.appendChild(el('div','err','سعر العرض لازم أقل من '+wv));
+      if(!(QUOTA.used<QUOTA.n)&&!ST.credits&&+ST.balance<priceOf(days)){m.appendChild(el('div','err','رصيدك ما يكفي'));var tb=el('button','btn ln fl','اشحن الرصيد');tb.type='button';tb.onclick=function(){close();openTopup()};m.appendChild(tb);return}
+      busy(go,true,'جاري الإرسال...');try{await rpc('submit_offer',{p_product:nm.value.trim(),p_img:img||'',p_price:p,p_was:wv,p_days:days,p_hoods:ST.hoods||[],p_sub:sb.value.trim()});close();TAB='home';await reload();render();toast('انرسل العرض للمراجعة ✓')}catch(x){busy(go,false);m.appendChild(el('div','err',errMsg(x)))}};
+    w.appendChild(go);w.appendChild(el('p','ms','إذا انرفض العرض يرجع المبلغ لرصيدك كامل.'));sh.appendChild(w)})}
+function renew(o){var days=7;sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'تجديد العرض',close);w.appendChild(el('p','',o.product+' بـ'+money(o.p)));
+  daysPicker(w,days,function(d){days=d;cs.textContent=costLine(days)});var sm=el('div','sum');sm.appendChild(el('span','','التكلفة'));var cs=el('b','',costLine(days));sm.appendChild(cs);w.appendChild(sm);
+  w.appendChild(el('p','ms','التجديد بنفس السعر ما يحتاج مراجعة، وتنضاف المدة بعد نهاية العرض الحالي.'));var m=el('div');w.appendChild(m);
+  var go=el('button','btn fl','جدّد الحين');go.type='button';go.onclick=async function(){busy(go,true);try{await rpc('renew_offer',{p_id:o.id,p_days:days});close();await reload();render(true);toast('تجدد العرض ✓')}catch(x){busy(go,false);m.replaceChildren(el('div','err',errMsg(x)))}};w.appendChild(go);sh.appendChild(w)})}
+function openTopup(){sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'شحن الرصيد',close);
+  if(SET.pay_on){var pc=el('div','paybox');pc.appendChild(el('b','','ادفع بالبطاقة — يضاف فورًا'));pc.appendChild(el('small','','مدى · فيزا · ماستركارد · Apple Pay'));var pr=el('div','abtns2');[50,100,200].forEach(function(a){var b=el('button','btn ln',a+' ر.س');b.type='button';b.onclick=function(){close();paySheet(a)};pr.appendChild(b)});pc.appendChild(pr);w.appendChild(pc);w.appendChild(el('div','orl','أو بالتحويل البنكي'))}
+  var sel={a:50,pack:false},file=null;var pg=el('div','plans');
+  [[20,'20 ر.س','4 عروض قصيرة'],[50,'50 ر.س','5 عروض أسبوع'],['pack',SET.pack_price+' ر.س','باقة '+SET.pack_n+' عروض']].forEach(function(x,i){var c=el('button','plan'+(i===1?' on':''));c.type='button';c.appendChild(el('b','',x[1]));c.appendChild(el('small','',x[2]));
+    c.onclick=function(){Array.prototype.forEach.call(pg.children,function(k){k.classList.remove('on')});c.classList.add('on');sel.pack=x[0]==='pack';sel.a=sel.pack?+SET.pack_price:x[0];am.textContent=sel.a+' ر.س';ot.value=''};pg.appendChild(c)});w.appendChild(pg);
+  var ot=inp(w,'أو اكتب مبلغ ثاني','',{mode:'decimal',dir:'ltr',ph:'مثال: 100'});ot.oninput=function(){var n=num(ot.value);if(n>0){sel.a=n;sel.pack=false;Array.prototype.forEach.call(pg.children,function(k){k.classList.remove('on')});am.textContent=n+' ر.س'}};
+  var bk=el('div','note');bk.appendChild(el('b','','حوّل على حساب Vico:'));bk.appendChild(el('br'));bk.appendChild(document.createTextNode('البنك: '+(SET.bank||'—')));bk.appendChild(el('br'));bk.appendChild(document.createTextNode('اسم الحساب: '+(SET.account_name||'—')));bk.appendChild(el('br'));
+  bk.appendChild(document.createTextNode('الآيبان: '));if(SET.iban){bk.appendChild(el('span','iban',SET.iban));var cp=el('button','copyb','نسخ');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(SET.iban.replace(/\s/g,'')).then(function(){toast('انسخ الآيبان')})}catch(e){toast(SET.iban)}};bk.appendChild(cp)}else bk.appendChild(document.createTextNode('بيضاف قريب، راسل الإدارة'));
+  bk.appendChild(el('br'));bk.appendChild(document.createTextNode('واكتب في ملاحظة التحويل اسم متجرك.'));w.appendChild(bk);
+  w.appendChild(el('label','fld','صورة إيصال التحويل'));var fi=el('input','inp');fi.type='file';fi.accept='image/*';fi.onchange=function(){file=fi.files[0]||null};w.appendChild(fi);
+  var sm=el('div','sum');sm.appendChild(el('span','','المبلغ'));var am=el('b','','50 ر.س');sm.appendChild(am);w.appendChild(sm);var m=el('div');w.appendChild(m);
+  var go=el('button','btn fl','أرسل للتأكيد');go.type='button';go.disabled=!SET.iban;
+  go.onclick=async function(){m.replaceChildren();if(!(sel.a>0))return m.appendChild(el('div','err','اختر المبلغ'));if(sel.a>5000)return m.appendChild(el('div','err','أعلى مبلغ 5000 ر.س'));if(!file)return m.appendChild(el('div','err','ارفع صورة الإيصال'));
+    busy(go,true,'جاري الرفع...');try{var path=await upload('receipts',file,1600);await api('/rest/v1/topups',{method:'POST',json:{amount:sel.a,pack:sel.pack,receipt:path}});close();await reload();render(true);toast('وصل طلبك، بانتظار تأكيد الإدارة')}catch(x){busy(go,false);m.appendChild(el('div','err',errMsg(x)))}};
+  w.appendChild(go);w.appendChild(el('p','ms','الرصيد يُستخدم داخل Vico فقط، وما يُسترد نقدًا. راجع الشروط.'));sh.appendChild(w)})}
+function bars(title,pairs){var c=card();var h=el('div','subh');h.appendChild(el('b','',title));c.appendChild(h);var mx=Math.max.apply(null,pairs.map(function(p){return p[1]}).concat([1]));
+  if(!pairs.length)c.appendChild(el('p','ms','ما فيه بيانات للحين'));pairs.forEach(function(p){var r=el('div','barrow');r.appendChild(el('span','bl',p[0]));var t=el('span','bt'),f=el('i');f.style.width=(p[1]/mx*100)+'%';t.appendChild(f);r.appendChild(t);r.appendChild(el('b','bv',String(p[1])));c.appendChild(r)});return c}
+function count(arr,key){var m={};arr.forEach(function(x){var k=key(x);if(k)m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function tStats(w){var wk=EVENTS.filter(function(e){return Date.now()-new Date(e.created_at)<7*D});function c(t){return wk.filter(function(e){return e.type===t}).length}
+  var fol=EVENTS.filter(function(e){return e.type==='follow'}).length-EVENTS.filter(function(e){return e.type==='unfollow'}).length;
+  w.appendChild(el('p','ms','آخر 7 أيام. كل رقم = عميل سوّى هالشي.'));
+  var g=el('div','agrid');[[c('store'),'زار صفحة متجرك'],[c('offer'),'فتح عروضك'],[c('map'),'فتح موقعك'],[c('share'),'شارك عرضك'],[Math.max(0,fol),'يتابعونك (30 يوم)'],[c('report'),'بلاغات']].forEach(function(z){var d=el('div','agr');d.appendChild(el('b','',String(z[0])));d.appendChild(el('span','',z[1]));g.appendChild(d)});w.appendChild(g);
+  var days=[];for(var i=6;i>=0;i--){var d0=new Date(Date.now()-i*D),k=fmtD(d0);days.push([['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][d0.getDay()],EVENTS.filter(function(e){return fmtD(e.created_at)===k}).length])}
+  w.appendChild(bars('تفاعل العملاء مع متجرك',days));
+  var names={};OFFERS.forEach(function(o){names[o.id]=o.product});w.appendChild(bars('أكثر عروضك مشاهدة (30 يوم)',count(EVENTS.filter(function(e){return e.type==='offer'&&e.offer_id}),function(e){return names[e.offer_id]}).slice(0,6)));
+  w.appendChild(bars('من أي حي يجونك',count(EVENTS,function(e){return e.hood&&e.hood!==ALL?e.hood:null}).slice(0,6)));
+  var rv=card();w.appendChild(rv);var rh=el('div','subh');rh.appendChild(el('b','','تقييمات العملاء'));rv.appendChild(rh);rv.appendChild(el('p','ms','...'));
+  api('/rest/v1/reviews?select=stars,comment,name,status,created_at&store_id=eq.'+S.id+'&order=id.desc&limit=50').then(function(rows){rv.lastChild.remove();var vis=rows.filter(function(r){return r.status==='visible'});
+    if(!vis.length)return rv.appendChild(el('p','ms','ما فيه تقييمات للحين. اطلب من عملائك يقيّمونك من صفحة متجرك.'));var avg=Math.round(vis.reduce(function(a,r){return a+r.stars},0)/vis.length*10)/10;
+    rh.appendChild(el('span','','★ '+avg+' · '+vis.length+' تقييم'));vis.forEach(function(r){var d=el('div','prow');var n=el('span','pn',(r.name||'عميل')+' · '+'★'.repeat(r.stars));if(r.comment)n.appendChild(el('small','unit',r.comment));d.appendChild(n);d.appendChild(el('small','unit',fmtD(r.created_at)));rv.appendChild(d)})}).catch(function(){});
+  w.appendChild(el('div','note','العروض اللي خصمها 20% وأكثر تجيب تفاعل أعلى بكثير.'))}
+function subsOf(){var b=(SUBS[ST.type]||[]).slice();(ST.subs||[]).forEach(function(c){if(b.indexOf(c)<0)b.push(c)});PRODS.forEach(function(x){if(x.cat&&b.indexOf(x.cat)<0)b.push(x.cat)});return b}
+function tProds(w){var nt=el('div','note');nt.appendChild(document.createTextNode('إضافة المنتجات '));nt.appendChild(el('b','','مجانية'));nt.appendChild(document.createTextNode(' وبدون حد، وتطلع للعميل في صفحة متجرك. رتّبها بالأصناف. العرض بس هو اللي بفلوس.'));w.appendChild(nt);
+  var r=el('div');r.style.cssText='display:flex;gap:6px';var ab=el('button','btn','+ إضافة منتج');ab.type='button';ab.style.flex='1';ab.onclick=function(){prodForm()};var cb=el('button','btn ln','+ صنف جديد');cb.type='button';cb.onclick=addSub;r.appendChild(ab);r.appendChild(cb);w.appendChild(r);
+  w.appendChild(el('div','h3','منتجاتي ('+PRODS.length+')'));
+  var srch=el('input','psearch');srch.placeholder='دوّر منتج...';srch.setAttribute('aria-label','بحث في المنتجات');w.appendChild(srch);var box=el('div');w.appendChild(box);
+  function draw(){box.replaceChildren();var q=srch.value.trim();var any=false;subsOf().forEach(function(c){var items=PRODS.filter(function(x){return(x.cat||'منتجات أخرى')===c&&(!q||(x.name+' '+x.sub).indexOf(q)>-1)});if(!items.length&&q)return;any=true;
+    var h=el('div','subh');h.appendChild(el('b','',c));h.appendChild(el('span','',items.length+' منتج'));box.appendChild(h);var pl=el('div','plist');if(!items.length)pl.appendChild(el('div','prow dim','ما فيه منتجات في هالصنف'));
+    items.forEach(function(x){var r=el('div','prow');r.appendChild(pic('pe',x.img,ST.type));var n=el('span','pn',x.name);if(x.sub)n.appendChild(el('small','unit',x.sub));r.appendChild(n);r.appendChild(el('span','pp',money(x.price)));
+      var ed=el('button','ico');ed.innerHTML=uic('edit',18);ed.type='button';ed.title='تعديل';ed.setAttribute('aria-label','تعديل '+x.name);ed.onclick=function(){prodForm(x)};var ob=el('button','btn ln sm','اعرضه');ob.type='button';ob.onclick=function(){newOffer(x)};r.appendChild(ed);r.appendChild(ob);pl.appendChild(r)});box.appendChild(pl)});
+    if(!any)box.appendChild(el('div','dempty','ما لقينا شي'))}
+  srch.oninput=draw;draw()}
+function addSub(){sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'صنف جديد',close);w.appendChild(el('p','','الأصناف الحالية: '+subsOf().join('، ')));var i=inp(w,'اسم الصنف','',{max:40,ph:'مثال: عطور، أدوات مدرسية'});var m=el('div');w.appendChild(m);
+  var b=el('button','btn fl','إضافة الصنف');b.type='button';b.style.marginTop='12px';b.onclick=async function(){var v=i.value.trim();if(!v)return;if(subsOf().indexOf(v)>-1){close();return toast('الصنف موجود')}busy(b,true);
+    try{var subs=(ST.subs||[]).concat([v]);await api('/rest/v1/stores?user_id=eq.'+S.id,{method:'PATCH',json:{subs:subs}});ST.subs=subs;close();render(true);toast('انضاف صنف '+v)}catch(x){busy(b,false);m.replaceChildren(el('div','err',errMsg(x)))}};w.appendChild(b);sh.appendChild(w)})}
+function prodForm(x){sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,x?'تعديل منتج':'إضافة منتج',close);w.appendChild(el('p','','اكتب منتجك بطريقتك، كل الخانات حرة.'));
+  var img=x&&x.img||'',pv=el('label','imgpick');var fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;var chk=el('div','imgchk');
+  function showImg(){pv.replaceChildren(fi);if(img){var im=el('img');im.src=img;im.alt='';pv.appendChild(im)}else pv.appendChild(el('span','','أضف صورة'))}
+  fi.onchange=function(){var f=fi.files[0];if(!f)return;checkImg(f,async function(res){chk.className='imgchk '+(res.ok?'ok':'bad');chk.textContent=res.msg;if(!res.ok)return;pv.replaceChildren(fi,el('span','','جاري الرفع...'));try{img=await upload('images',f);chk.textContent='✓ انرفعت الصورة'}catch(e){chk.className='imgchk bad';chk.textContent=errMsg(e)}showImg()})};showImg();w.appendChild(pv);w.appendChild(chk);
+  var rule=el('div','note');rule.appendChild(el('b','','شروط الصورة: '));rule.appendChild(document.createTextNode('خلفية بيضاء، المنتج واضح وفي النص، جودة 600×600 بكسل أو أكثر. الصور العشوائية تنرفض.'));w.appendChild(rule);
+  var nm=inp(w,'العنوان',x?x.name:'',{max:120,ph:'مثال: حليب'});var un=inp(w,'تحت العنوان',x?x.sub:'',{area:1,rows:2,max:300,ph:'مثال: المراعي، كامل الدسم، ٢ لتر'});var pr=inp(w,'السعر',x?x.price:'',{max:40,ph:'مثال: 11 ريال، أو: حسب الوزن'});
+  w.appendChild(el('label','fld','الصنف'));var cs=el('select','inp');cs.setAttribute('aria-label','الصنف');subsOf().concat(subsOf().indexOf('منتجات أخرى')<0?['منتجات أخرى']:[]).forEach(function(c){var o=el('option','',c);o.value=c;if(x&&x.cat===c)o.selected=true;cs.appendChild(o)});w.appendChild(cs);
+  var m=el('div');w.appendChild(m);
+  var b=el('button','btn fl',x?'حفظ التعديل':'حفظ المنتج');b.type='button';b.style.marginTop='14px';
+  b.onclick=async function(){var n=nm.value.trim();if(!n&&!img)return m.replaceChildren(el('div','err','اكتب عنوان أو حط صورة'));var row={name:n||'منتج',sub:un.value.trim(),price:pr.value.trim(),cat:cs.value||'منتجات أخرى',img:img||''};busy(b,true);
+    try{if(x)await api('/rest/v1/products?id=eq.'+x.id,{method:'PATCH',json:row});else await api('/rest/v1/products',{method:'POST',json:row});close();await reload();render(true);toast(x?'انحفظ التعديل':'انضاف المنتج')}catch(e){busy(b,false);m.replaceChildren(el('div','err',errMsg(e)))}};w.appendChild(b);
+  if(x){var d=el('button','btn ln fl','حذف المنتج');d.type='button';d.style.marginTop='8px';d.style.color='#A32020';d.onclick=async function(){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='متأكد؟ اضغط مرة ثانية';return}busy(d,true);try{await api('/rest/v1/products?id=eq.'+x.id,{method:'DELETE'});close();await reload();render(true);toast('انحذف المنتج')}catch(e){busy(d,false);m.replaceChildren(el('div','err',errMsg(e)))}};w.appendChild(d)}
+  sh.appendChild(w)})}
+function chatBox(w){var c=el('div','chat');c.setAttribute('aria-live','polite');if(!MSGS.length)c.appendChild(el('p','ms','ما فيه رسائل للحين. اكتب لنا أي استفسار.'));
+  MSGS.forEach(function(m){var d=el('div','msg '+(m.from_admin?'ad':'me'));if(m.from_admin)d.appendChild(el('b','','إدارة Vico'));d.appendChild(document.createTextNode(m.body));d.appendChild(el('small','',when(m.created_at)));c.appendChild(d)});w.appendChild(c);
+  var qk=el('div','qk');['شحنت الرصيد، متى ينضاف؟','ليش انرفض عرضي؟','أبي أعدل بيانات متجري'].forEach(function(t){var b=el('button','',t);b.type='button';b.onclick=function(){send(t)};qk.appendChild(b)});w.appendChild(qk);
+  var f=el('div','csend'),i=el('input','inp');i.id='chatIn';i.placeholder='اكتب رسالتك...';i.maxLength=1500;i.setAttribute('aria-label','رسالتك');var b=el('button','btn','إرسال');b.type='button';
+  b.onclick=function(){send(i.value)};i.onkeydown=function(e){if(e.key==='Enter')send(i.value)};f.appendChild(i);f.appendChild(b);w.appendChild(f);
+  setTimeout(function(){c.scrollTop=c.scrollHeight},0);
+  async function send(t){t=(t||'').trim();if(!t)return;b.disabled=true;try{await api('/rest/v1/messages',{method:'POST',json:{user_id:S.id,body:t.slice(0,1500)}});i.value='';MSGS=await api('/rest/v1/messages?select=*&user_id=eq.'+S.id+'&order=id.asc&limit=300');render(true);var ni=$('chatIn');if(ni)ni.focus()}catch(x){b.disabled=false;toast(errMsg(x))}}}
+function tChat(w){w.appendChild(el('div','note','تواصل مباشر مع إدارة Vico. نرد عادة خلال ساعات العمل.'+(SET.support?' للطوارئ: '+SET.support:'')));chatBox(w)}
+function tShop(w){var c=card();w.appendChild(c);c.appendChild(el('div','h3','بيانات متجري'));
+  var nm=el('div','sum');nm.appendChild(el('span','','اسم المتجر'));nm.appendChild(el('b','',ST.name));c.appendChild(nm);c.appendChild(el('p','ms','لتغيير الاسم راسل الإدارة.'));
+  var ph=inp(c,'رقم الجوال',ST.phone,{dir:'ltr',mode:'tel',max:10});
+  c.appendChild(el('label','fld','الشعار'));var logo=ST.logo||'',lp=el('label','imgpick small');var lf=el('input');lf.type='file';lf.accept='image/*';lf.hidden=true;lp.appendChild(lf);function sl(){lp.replaceChildren(lf);if(logo){var im=el('img');im.src=logo;im.alt='الشعار';lp.appendChild(im)}else lp.appendChild(el('span','','ارفع'))}sl();
+  lf.onchange=async function(){var f=lf.files[0];if(!f)return;lp.replaceChildren(lf,el('span','','...'));try{logo=await upload('images',f,600)}catch(x){toast(errMsg(x))}sl()};c.appendChild(lp);
+  var list=(ST.hoods||[]).filter(function(h){return h&&h!==ALL}).map(function(h){return{hood:h,map:(ST.locations||{})[h]||''}});if(!list.length)list=[{hood:'',map:''}];
+  if(ST.all_hoods){c.appendChild(el('div','okmsg','✓ متجرك يطلع في كل الأحياء'))}
+  c.appendChild(el('div','h3','الفروع — '+(ST.city||'الرياض')));BR_CITY=ST.city||'الرياض';branchesEditor(c,list,function(){});
+  var m=el('div');c.appendChild(m);var b=el('button','btn fl','حفظ التعديلات');b.type='button';b.style.marginTop='12px';
+  b.onclick=async function(){m.replaceChildren();if(!okPhone(ph.value))return m.appendChild(el('div','err','رقم الجوال غلط'));var e=branchErr(list);if(e&&!ST.all_hoods)return m.appendChild(el('div','err',e));
+    var hs=uniq(list.map(function(x){return x.hood}));var loc={};list.forEach(function(x){if(x.hood&&x.map)loc[x.hood]=x.map});busy(b,true);
+    try{await api('/rest/v1/stores?user_id=eq.'+S.id,{method:'PATCH',json:{phone:ph.value.replace(/\s/g,''),logo:logo||null,hoods:hs.length?hs:ST.hoods,hood:hs[0]||ST.hood,locations:loc}});await reload();render(true);toast('انحفظت بيانات متجرك ✓')}catch(x){busy(b,false);m.appendChild(el('div','err',errMsg(x)))}};c.appendChild(b);
+  var acc=card();w.appendChild(acc);acc.appendChild(el('div','h3','حسابي'));acc.appendChild(el('p','','الإيميل: '+S.email));var rp=el('button','btn ln fl','تغيير كلمة المرور');rp.type='button';rp.onclick=async function(){try{await recover(S.email);toast('أرسلنا رابط التغيير لإيميلك')}catch(x){toast(errMsg(x))}};acc.appendChild(rp);
+  acc.appendChild(el('p','ms','تبي تحذف حسابك أو تاخذ نسخة من بياناتك؟ راسل الإدارة.'))}
+function tPrice(w){w.appendChild(el('div','h3','أسعار العروض'));var t=el('table','ptable');
+  [['التسجيل وفتح المتجر','مجاني'],['إضافة المنتجات (بدون حد)','مجاني'],['عرض لمدة 3 أيام',SET.price3+' ر.س'],['عرض لمدة 7 أيام',SET.price7+' ر.س'],['باقة '+SET.pack_n+' عروض (أي مدة)',SET.pack_price+' ر.س']].forEach(function(r){var tr=el('tr');tr.appendChild(el('td','',r[0]));var td=el('td');td.appendChild(el('b','',r[1]));tr.appendChild(td);t.appendChild(tr)});w.appendChild(t);
+  w.appendChild(el('div','h3','كيف أدفع؟'));var o=el('ol');o.className='terms';o.style.paddingRight='34px';['اضغط "شحن الرصيد" واختر المبلغ.','حوّل المبلغ على حساب Vico البنكي.','ارفع صورة إيصال التحويل.','الإدارة تتأكد ويضاف الرصيد خلال 24 ساعة.','كل عرض ترسله ينخصم سعره من رصيدك.'].forEach(function(x){o.appendChild(el('li','',x))});w.appendChild(o)}
+function lockCard(t,msg){var c=el('div','lockc');var i=el('span','lki');i.innerHTML=uic('lock',22,'#8A5A00');c.appendChild(i);var x=el('div');x.appendChild(el('b','',t+' تحتاج اشتراك'));x.appendChild(el('p','',msg));var b=el('button','btn sm','شوف الباقات');b.type='button';b.onclick=function(){TAB='plan';render()};x.appendChild(b);c.appendChild(x);return c}
+function tPlanOld(w){var cur=ST.plan_until&&new Date(ST.plan_until)>Date.now()?ST.plan:'free',until=ST.plan_until?new Date(ST.plan_until):null;
+  var hd=card();hd.appendChild(el('div','h3','باقتك الحالية: '+(cur==='gold'?'ذهبي':cur==='pro'?'مميز':'مجاني')));if(cur!=='free'){var d=Math.ceil((until-Date.now())/864e5);hd.appendChild(el('p','ms','تنتهي بعد '+d+(d>2&&d<11?' أيام':' يوم')+' ('+until.toLocaleDateString('ar-SA-u-nu-latn')+'). تقدر تجددها قبل ما تخلص وتنضاف المدة.'))}else hd.appendChild(el('p','ms','متجرك يطلع عادي مجانًا. الاشتراك يخليه يطلع قبل غيره.'));w.appendChild(hd);
+  var P=[['free','مجاني','0',['متجرك في الدليل والخريطة','برنامج النقاط والمسح','العروض بالقطعة من رصيدك']],
+    ['pro','مميز',SET.plan_pro_price,['يطلع قبل المتاجر المجانية في الدليل والخريطة وخصومات العضويات','شارة "مميز" على متجرك',(SET.plan_pro_credits||2)+' عروض مجانية كل شهر']],
+    ['gold','ذهبي',SET.plan_gold_price,['أول ظهور في كل مكان قبل الجميع','عروضك تطلع في بانر الصفحة الرئيسية أول','شارة ذهبية على متجرك',(SET.plan_gold_credits||5)+' عروض مجانية كل شهر']]];
+  P.forEach(function(x){var c=el('div','plan '+x[0]+(cur===x[0]?' cur':''));var t=el('div','plh');t.appendChild(el('b','',x[1]));var pr=el('span','plp',x[2]==='0'?'مجاني':x[2]+' ر.س');if(x[2]!=='0')pr.appendChild(el('small','',' / 30 يوم'));t.appendChild(pr);c.appendChild(t);
+    var ul=el('ul');x[3].forEach(function(f){ul.appendChild(el('li','',f))});c.appendChild(ul);
+    if(x[0]!=='free'){var can=cur==='free'||cur===x[0];var b=el('button','btn fl'+(x[0]==='gold'?'':' ln'),cur===x[0]?'جدّد 30 يوم':'اشترك');b.type='button';b.disabled=!can||!!ST.off;
+      b.onclick=async function(){if(+ST.balance<+x[2])return toast('رصيدك ما يكفي، اشحن أول');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='تأكيد: ينخصم '+x[2]+' ر.س من رصيدك';return}busy(b,true);
+        try{await rpc('subscribe',{p_plan:x[0]});await reload();render(true);toast('تم الاشتراك ✓')}catch(e){busy(b,false);delete b.dataset.sure;toast(errMsg(e))}};c.appendChild(b);if(!can)c.appendChild(el('p','ms','تقدر تغيّر الباقة بعد ما تخلص باقتك الحالية.'))}
+    else if(cur==='free')c.appendChild(el('span','plcur','باقتك الحالية'));w.appendChild(c)});
+  w.appendChild(el('p','ms','الاشتراك ينخصم من رصيدك، وما يتجدد لحاله. بنذكرك قبل ما يخلص.'))}
+function tPlan(w){var cur=myPlan(),until=ST.plan_until?new Date(ST.plan_until):null,M=1;
+  var hd=card();hd.appendChild(el('div','h3','باقتك الحالية: '+PLAN_NAME[cur]));if(cur!=='free'){var d=Math.ceil((until-Date.now())/864e5);hd.appendChild(el('p','ms','تنتهي بعد '+d+(d>2&&d<11?' أيام':' يوم')+' ('+until.toLocaleDateString('ar-SA-u-nu-latn')+'). التجديد يضيف على المدة الباقية.'))}else hd.appendChild(el('p','ms','محلك يطلع في الدليل والبحث مجانًا. للعروض والنقاط اشترك في باقة.'));w.appendChild(hd);
+  var dur=el('div','durs');w.appendChild(el('div','h3','المدة'));w.appendChild(dur);var box=el('div');w.appendChild(box);
+  function price(pl,m){var base=pl==='pro'?+SET.price_pro:+SET.price_basic,dc=m===3?+SET.disc_3:m===6?+SET.disc_6:m===12?+SET.disc_12:0;return Math.round(base*m*(100-dc)/100)}
+  [[1,'شهر'],[3,'3 شهور'],[6,'6 شهور'],[12,'سنة']].forEach(function(z){var dc=z[0]===3?SET.disc_3:z[0]===6?SET.disc_6:z[0]===12?SET.disc_12:0;var b=el('button',z[0]===M?'on':'');b.type='button';b.appendChild(el('b','',z[1]));if(+dc)b.appendChild(el('small','','وفّر '+dc+'%'));b.onclick=function(){M=z[0];Array.prototype.forEach.call(dur.children,function(k){k.classList.toggle('on',k===b)});draw()};dur.appendChild(b)});
+  var F={free:['معلومات المحل والشعار والموقع والتواصل','يطلع في البحث والدليل والخريطة'],
+    basic:['كل مزايا التعريف',(SET.basic_offers||2)+' عروض مجانية كل '+(SET.basic_days||14)+((SET.basic_days||14)>2&&(SET.basic_days||14)<11?' أيام':' يوم'),'برنامج النقاط: الأختام (مثل 6 زيارات والسابعة مجانًا)','تقرير شهري مختصر'],
+    pro:['كل مزايا الأساسية',(SET.pro_offers||4)+' عروض مجانية كل '+(SET.pro_days||7)+' أيام','برنامج النقاط كامل: أختام + خصم العضويات + هدية أول زيارة','يطلع أول بين المحلات + بانر الرئيسية + شارة مميز','تقرير شهري كامل']};
+  function draw(){box.replaceChildren();['free','basic','pro'].forEach(function(pl){var c=el('div','plan '+pl+(cur===pl?' cur':''));var t=el('div','plh');t.appendChild(el('b','',PLAN_NAME[pl]));
+    if(pl==='free')t.appendChild(el('span','plp','مجاني'));else{var pr=el('span','plp',price(pl,M)+' ر.س');pr.appendChild(el('small','',M===1?' / شهر':' / '+(M===12?'سنة':M+' شهور')));t.appendChild(pr)}c.appendChild(t);
+    if(pl!=='free'&&M>1)c.appendChild(el('p','ms','يعني '+(Math.round(price(pl,M)/M*10)/10)+' ر.س بالشهر بدل '+(pl==='pro'?SET.price_pro:SET.price_basic)));
+    var ul=el('ul');F[pl].forEach(function(f){ul.appendChild(el('li','',f))});c.appendChild(ul);
+    if(pl!=='free'){var blocked=cur==='pro'&&pl==='basic';var b=el('button','btn fl'+(pl==='pro'?'':' ln'),cur===pl?'جدّد':'اشترك');b.type='button';b.disabled=blocked||!!ST.off;
+      b.onclick=async function(){var pp=price(pl,M);if(+ST.balance<pp){if(SET.pay_on)return paySheet(Math.round((pp-Math.max(+ST.balance,0))*100)/100,pl,M);return toast('رصيدك ما يكفي ('+pp+' ر.س)، اشحن أول')}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='تأكيد: ينخصم '+pp+' ر.س من رصيدك';return}busy(b,true);
+        try{await rpc('subscribe',{p_plan:pl,p_months:M});await reload();render(true);toast('تم الاشتراك ✓')}catch(e){busy(b,false);delete b.dataset.sure;toast(errMsg(e))}};c.appendChild(b);
+      if(blocked)c.appendChild(el('p','ms','تقدر تنزل للأساسية بعد ما تخلص الاحترافية.'));if(cur==='basic'&&pl==='pro')c.appendChild(el('p','ms','الترقية تبدأ من اليوم.'))}
+    else if(cur==='free')c.appendChild(el('span','plcur','باقتك الحالية'));box.appendChild(c)})}
+  draw();w.appendChild(el('p','ms',SET.pay_on?'تدفع بمدى أو فيزا أو Apple Pay، أو من رصيدك إذا يكفي. الاشتراك ما يتجدد لحاله، وبنذكرك قبل ما يخلص.':'الاشتراك ينخصم من رصيدك وما يتجدد لحاله. بنذكرك قبل ما يخلص.'))}
+function tTerms(w){var d=el('div','terms');d.innerHTML=TERMS;w.appendChild(d);w.appendChild(el('div','h3','سياسة الخصوصية'));var p2=el('div','terms');p2.innerHTML=PRIVACY;w.appendChild(p2)}
+
+$('privL').onclick=function(){openDoc('سياسة الخصوصية',PRIVACY)};$('termsL').onclick=function(){openDoc('الشروط والأحكام',TERMS)};
+if(/[?&]signup=1/.test(location.search)&&!S){AUTH='signup';STEP=1}
+var HT=hashSession();
+if(HT==='recovery')setTimeout(function(){sheet(function(sh,close){var w=el('div','hsheet pad');sheetHead(w,'كلمة مرور جديدة',close);var p=inp(w,'كلمة المرور الجديدة','',{type:'password',ac:'new-password',hint:'6 أحرف أو أكثر'});var m=el('div');w.appendChild(m);
+  var b=el('button','btn fl','حفظ');b.type='button';b.style.marginTop='12px';b.onclick=async function(){if(pwCheck(p.value))return m.replaceChildren(el('div','err',pwCheck(p.value)));busy(b,true);try{await setPassword(p.value);close();toast('تغيرت كلمة المرور ✓')}catch(x){busy(b,false);m.replaceChildren(el('div','err',errMsg(x)))}};w.appendChild(b);sh.appendChild(w)})},600);
+if(HT==='signup')setTimeout(function(){toast('تأكد إيميلك ✓ كمّل بيانات متجرك')},600);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pollMsgs()});
+S?start().then(payReturn):render();
+})();
+</script>
+<script src="demo.js"></script>
+</body>
+</html>
